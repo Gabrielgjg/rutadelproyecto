@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clima y agua: guía interactiva</title>
+<title>Ruta del proyecto: feria de ciencias</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#eef4f7; --surface:#ffffff; --surface-2:#e2ecf1; --ink:#0f2a3a; --muted:#48616f; --line:#cbd9e1;
-  --heat:#c0392b; --amber:#b86e0b; --plum:#7b3a6b; --water:#17698a; --leaf:#2d7645; --soil:#85562a;
-  --ok:#1d7340; --ok-bg:#dff2e6; --bad:#ad2a20; --bad-bg:#fbe4e1; --on-accent:#ffffff;
-  --accent:var(--water);
+  --bg:#f1f4f6; --surface:#ffffff; --surface-2:#e5ecf0; --ink:#13222c; --muted:#4f6370; --line:#cfdbe2;
+  --f1:#2f6fb3; --f2:#14867a; --f3:#b9700c; --f4:#c0392b; --f5:#8a3f7b;
+  --ok:#1d7340; --ok-bg:#dff2e6; --warn:#8a5a00; --warn-bg:#fdf0d5; --on:#ffffff;
   --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
@@ -22,944 +21,305 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0b1820; --surface:#12232d; --surface-2:#1a303c; --ink:#e2ecf1; --muted:#9cb2bf; --line:#27424f;
-    --heat:#f06b5c; --amber:#f0a83c; --plum:#d08cbf; --water:#58b7dc; --leaf:#72c48a; --soil:#d3a271;
-    --ok:#7fd69b; --ok-bg:#16372a; --bad:#ff8f84; --bad-bg:#3d1c1a; --on-accent:#0b1820;
+    --bg:#0c161d; --surface:#132129; --surface-2:#1b2e39; --ink:#e3ecf1; --muted:#9db1bd; --line:#2a4250;
+    --f1:#6aa8e8; --f2:#4cc3b3; --f3:#f0aa45; --f4:#f2786b; --f5:#cf8dc0;
+    --ok:#80d79c; --ok-bg:#163829; --warn:#f3c66b; --warn-bg:#3a2e12; --on:#0c161d;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0b1820; --surface:#12232d; --surface-2:#1a303c; --ink:#e2ecf1; --muted:#9cb2bf; --line:#27424f;
-  --heat:#f06b5c; --amber:#f0a83c; --plum:#d08cbf; --water:#58b7dc; --leaf:#72c48a; --soil:#d3a271;
-  --ok:#7fd69b; --ok-bg:#16372a; --bad:#ff8f84; --bad-bg:#3d1c1a; --on-accent:#0b1820;
+  --bg:#0c161d; --surface:#132129; --surface-2:#1b2e39; --ink:#e3ecf1; --muted:#9db1bd; --line:#2a4250;
+  --f1:#6aa8e8; --f2:#4cc3b3; --f3:#f0aa45; --f4:#f2786b; --f5:#cf8dc0;
+  --ok:#80d79c; --ok-bg:#163829; --warn:#f3c66b; --warn-bg:#3a2e12; --on:#0c161d;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-text-size-adjust:100%}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--body)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
-img,svg{max-width:100%}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+:focus-visible{outline:3px solid var(--f3);outline-offset:2px}
 h1,h2,h3{font-family:var(--display);letter-spacing:-.01em}
+button{font:inherit}
 
-/* Barra superior */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
-.top-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
-.brand{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.brand i{display:block;width:30px;height:18px;border-radius:4px;background:linear-gradient(90deg,#08306b,#2171b5,#9ecae1,#fcbba1,#ef3b2c,#67000d)}
-.topnav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
-.topnav::-webkit-scrollbar{display:none}
-.topnav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.9rem;padding:6px 10px;border-radius:99px}
-.topnav a:hover{background:var(--surface-2)}
-.topnav a[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
-@media (max-width:760px){.topnav a .tx{display:none}.topnav a{font-size:1.15rem;padding:4px 8px}}
+.top-in{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand svg{width:30px;height:18px}
+.teamchip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:5px 12px;font-size:.9rem;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
 
-/* Inicio */
-.hero{max-width:1080px;margin:0 auto;padding:24px 16px 8px}
-.stripes{display:flex;height:clamp(110px,20vw,190px);border-radius:12px;overflow:hidden}
-.stripes span{flex:1}
-.stripe-axis{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:6px;font-weight:700}
-.stripe-cap{font-size:.92rem;color:var(--muted);margin:2px 0 0;max-width:70ch}
-.hero h1{font-weight:800;font-size:clamp(2.1rem,6.4vw,4rem);line-height:1;letter-spacing:-.03em;margin:26px 0 12px;max-width:14ch}
-.lead{max-width:60ch;color:var(--muted);font-size:1.12rem;margin:0}
-.topics{max-width:1080px;margin:0 auto;padding:22px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
-.tile{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;background:var(--surface);border:1px solid var(--line);border-left:10px solid var(--accent);border-radius:12px;padding:16px 16px 14px;color:inherit;text-decoration:none}
-.tile:hover{border-color:var(--accent)}
-.tile .emo{font-size:2rem;line-height:1;grid-row:span 3;padding-top:2px}
-.tile h2{font-size:1.3rem;margin:0;line-height:1.2}
-.tile p{margin:0;color:var(--muted)}
-.prog{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:.82rem}
-.prog span{padding:2px 9px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
-.prog span.done{background:var(--ok-bg);color:var(--ok);font-weight:700}
-.howto{max-width:1080px;margin:0 auto 30px;padding:0 16px}
-.howto h2{font-size:1.5rem;margin:12px 0}
-.howto ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;counter-reset:st}
-.howto li{counter-increment:st;padding-top:8px;border-top:3px solid var(--ink)}
-.howto li::before{content:counter(st);font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;display:block;margin-bottom:4px}
-.howto li b{display:block;font-size:1.05rem}
-.howto li span{color:var(--muted);font-size:.95rem}
-
-/* Página de tema */
-.thead{max-width:880px;margin:0 auto;padding:26px 16px 6px}
-.thead .emo{font-size:2.6rem;line-height:1}
-.thead h1{font-weight:800;font-size:clamp(1.9rem,5.4vw,3rem);line-height:1.02;letter-spacing:-.025em;margin:10px 0 8px;color:var(--accent)}
-.thead .q{font-size:1.15rem;color:var(--muted);max-width:55ch;margin:0}
-.steps{max-width:880px;margin:16px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.steps button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.2}
-.steps button b{font-family:var(--display);font-size:1.25rem}
-.steps button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.panel{max-width:880px;margin:0 auto;padding:8px 16px 48px}
-.panel-next{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:28px}
-
-/* Aprende */
-.learn section{border-left:4px solid var(--accent);padding:2px 0 2px 18px;margin:26px 0}
-.learn h3{font-size:1.4rem;margin:0 0 6px;line-height:1.2}
-.learn p,.learn li{max-width:68ch}
-.learn ul{padding-left:1.2em}
-.learn li{margin:6px 0}
-.dato{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;max-width:68ch}
-.dato b:first-child{color:var(--accent)}
-.gl{margin:8px 0;display:grid;gap:10px}
-.gl div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.gl dt{font-weight:700}
-.gl dd{margin:2px 0 0;color:var(--muted)}
-ol.seq{padding-left:1.4em}
-
-/* Laboratorios (Explora) */
-.lab{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:20px 0 28px;overflow:hidden}
-.lab>header{background:var(--surface-2);background:color-mix(in srgb,var(--accent) 13%,var(--surface));padding:12px 16px;border-bottom:1px solid var(--line)}
-.lab h3{margin:0;font-size:1.25rem}
-.lab .how{margin:2px 0 0;color:var(--muted);font-size:.95rem}
-.lab .body{padding:16px}
-.btn{font:inherit;font-weight:700;border:2px solid var(--accent);border-radius:10px;padding:9px 16px;background:var(--accent);color:var(--on-accent);cursor:pointer;text-decoration:none;display:inline-block}
+main{max-width:920px;margin:0 auto;padding:18px 16px 48px}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn:disabled{opacity:.5;cursor:default}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.chip.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:700}
-.chip.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
-.chip:disabled{cursor:default}
-.note{font-size:.88rem;color:var(--muted);margin:12px 0 0}
-input[type=range]{width:100%;accent-color:var(--accent)}
-.readout{display:flex;flex-wrap:wrap;gap:10px 26px;margin:12px 0}
-.readout span{display:block;font-size:.85rem;color:var(--muted)}
-.readout b{font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.1}
-.event{background:var(--surface-2);border-radius:10px;padding:10px 12px;margin:10px 0 0;min-height:3.2em}
-.chart{margin:4px 0 14px}
-.chart h4{margin:0 0 2px;font-size:.98rem}
-.chart svg{width:100%;height:auto;display:block}
-.ax{fill:var(--muted);font:12px var(--body)}
-.grid{stroke:var(--line);stroke-width:1}
-.zero{stroke:var(--muted);stroke-dasharray:4 4}
-.ln-t{stroke:var(--heat);stroke-width:3.5;stroke-linejoin:round}
-.ln-c{stroke:var(--water);stroke-width:3.5;stroke-linejoin:round}
-.mk-line{stroke:var(--ink);stroke-width:1.5;opacity:.55}
-.mk{stroke:var(--surface);stroke-width:2.5}
-.mk-t{fill:var(--heat)} .mk-c{fill:var(--water)}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 13px;cursor:pointer;font-size:.95rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
-.cls-item{border-top:1px solid var(--line);padding:12px 0}
-.cls-item:first-child{border-top:0;padding-top:0}
-.cls-item p{margin:0 0 8px}
-.cls-item .fb{font-size:.92rem;color:var(--muted);margin:8px 0 0}
-.cls-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
-.cls-count{font-weight:700}
+/* Configuración */
+.setup{max-width:560px;margin:10px auto}
+.setup h1{font-size:clamp(2rem,7vw,3rem);line-height:1;margin:10px 0 8px;letter-spacing:-.03em}
+.setup p{color:var(--muted)}
+.field{margin:20px 0}
+.field>span{display:block;font-weight:700;margin-bottom:8px}
+.field input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.err{color:var(--f4);font-weight:700;min-height:1.4em}
 
-.gh-wrap{display:grid;grid-template-columns:1fr 54px;gap:12px;align-items:stretch}
-.gh{width:100%;height:auto;border-radius:10px;display:block}
-.gh-sky{fill:var(--surface-2)}
-.gh-atm{fill:var(--heat)}
-.gh-lbl{font:12px var(--body);fill:var(--ink)}
-.ir{fill:none;stroke:#e0443a;stroke-width:3;stroke-dasharray:7 5;animation:flow 1.1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-24}}
-.thermo{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.75rem;color:var(--muted)}
-.thermo-tube{position:relative;flex:1;min-height:180px;width:22px;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-2)}
-.thermo-fill{position:absolute;left:0;right:0;bottom:0;background:var(--heat);transition:height .4s}
-.thermo-bulb{width:34px;height:34px;border-radius:50%;background:var(--heat);margin-top:-10px}
-.ctl{display:block;font-weight:700;margin:14px 0 6px}
-.check{display:flex;gap:8px;align-items:center;margin:12px 0;font-weight:700;cursor:pointer}
-.check input{width:20px;height:20px;accent-color:var(--accent)}
-.msg{background:var(--surface-2);border-radius:10px;padding:10px 12px;margin:12px 0 0}
+/* Resumen */
+.summary{display:grid;grid-template-columns:auto 1fr;gap:16px 20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ring{position:relative;width:104px;height:104px}
+.ring svg{width:104px;height:104px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.6rem}
+.sum-txt h1{font-size:clamp(1.4rem,4.6vw,2rem);line-height:1.1;margin:0 0 4px}
+.sum-txt p{margin:2px 0;color:var(--muted)}
+.next{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px}
+.next small{color:var(--muted);font-weight:700}
+.next strong{font-size:1.1rem}
+.cal{grid-column:1 / -1;border-radius:10px;padding:10px 12px;font-size:.95rem}
+.cal.ok{background:var(--ok-bg);color:var(--ok)}
+.cal.warn{background:var(--warn-bg);color:var(--warn)}
+.cal.info{background:var(--surface-2);color:var(--ink)}
 
-.sc-big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:16px 0 4px}
-.sc-big b{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,9vw,3.6rem);line-height:1;color:var(--heat)}
-.sc-big span{color:var(--muted)}
-.scale{position:relative;height:16px;border-radius:8px;margin:24px 4px 34px;background:linear-gradient(90deg,#fde0d2,#fcbba1,#fb6a4a,#cb181d,#67000d)}
-.scale .tk{position:absolute;top:20px;transform:translateX(-50%);font-size:.78rem;color:var(--muted);white-space:nowrap}
-.scale .tk::before{content:"";position:absolute;left:50%;top:-24px;width:2px;height:20px;background:var(--ink);opacity:.35}
-.scale .pin{position:absolute;top:-9px;width:8px;height:34px;border-radius:4px;background:var(--ink);transform:translateX(-50%);transition:left .4s;border:2px solid var(--surface)}
-.imp{margin:8px 0 0}
-.imp div{display:grid;grid-template-columns:2.2rem 1fr;gap:0 10px;padding:10px 0;border-top:1px solid var(--line)}
-.imp .ic{font-size:1.5rem;grid-row:span 2}
-.imp dt{font-weight:700}
-.imp dd{margin:0;color:var(--muted)}
-.imp dd b{color:var(--ink);font-size:1.1rem}
+/* Mapa general */
+.map{margin:22px 0 6px;overflow-x:auto}
+.map svg{display:block;min-width:560px;width:100%;height:auto}
+.map a{cursor:pointer}
+.map .lbl{font:700 12px var(--body);fill:var(--ink)}
+.map .sub{font:12px var(--body);fill:var(--muted)}
+.map .pct{font:800 13px var(--display)}
 
-.seqbox{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:640px){.seqbox{grid-template-columns:1fr}}
-.seqbox h4{margin:0 0 6px;font-size:.95rem;color:var(--muted)}
-.seqcol{display:flex;flex-direction:column;gap:6px;min-height:60px;padding:8px;border:2px dashed var(--line);border-radius:10px}
-.card-b{font:inherit;font-size:.95rem;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 10px;cursor:pointer}
-.seqcol.ans .card-b{counter-increment:sq}
-.seqcol.ans{counter-reset:sq}
-.seqcol.ans .card-b::before{content:counter(sq) ". ";font-weight:700}
-.card-b.ok{background:var(--ok-bg);border-color:var(--ok)}
-.card-b.bad{background:var(--bad-bg);border-color:var(--bad)}
-.row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.filters{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+.filters h2{margin:0;font-size:1.3rem}
 
-.gar-svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
-.g-out{fill:none;stroke:var(--ink);stroke-width:3}
-.g-lbl{font:700 13px var(--body);fill:var(--ink)}
-.g-sub{font:12px var(--body);fill:var(--muted)}
-.g-lead{stroke:var(--ink);stroke-width:1.2}
-.gar-cap{min-height:4.8em;margin:8px 0}
-.dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
-.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.dots i.on{background:var(--accent)}
+/* Ruta por fase */
+.phase{margin:26px 0 0;--c:var(--f1)}
+.ph-head{display:grid;grid-template-columns:44px 1fr auto;gap:2px 12px;align-items:center}
+.ph-num{grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--c);color:var(--on);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.25rem}
+.ph-num.done{background:var(--ok)}
+.ph-head h3{margin:0;font-size:1.3rem;line-height:1.15}
+.ph-meta{color:var(--muted);font-size:.9rem}
+.ph-pct{grid-row:span 2;font-family:var(--display);font-weight:800;color:var(--c)}
+.ph-desc{margin:8px 0 0 56px;color:var(--muted);max-width:62ch}
+.stations{list-style:none;margin:10px 0 0;padding:0 0 0 21px}
+.st{position:relative;padding:0 0 0 35px;border-left:5px solid var(--c)}
+.st:last-child{border-left-color:transparent}
+.st:last-child::after{content:"";position:absolute;left:-5px;top:0;height:22px;width:5px;background:var(--c)}
+.st-btn{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:8px 0 14px;cursor:pointer;position:relative}
+.dot{position:absolute;left:-49px;top:6px;width:22px;height:22px;border-radius:50%;border:4px solid var(--c);background:var(--surface);display:grid;place-items:center;color:var(--on);font-size:.8rem;font-weight:800;z-index:1}
+.st.done .dot{background:var(--c)}
+.st.done .t{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.st-body{display:grid;gap:3px}
+.t{font-weight:700}
+.role{font-size:.82rem;color:var(--muted)}
+.role b{color:var(--c)}
+.st-links{margin:-6px 0 14px}
+.st-links a{font-size:.9rem;color:var(--c);font-weight:700}
+.st.hide{display:none}
+.st.now .dot{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent)}
+.rep{margin:10px 0 0 56px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+.empty{margin:8px 0 0 56px;color:var(--ok);font-weight:700}
+.feria{margin:26px 0 0;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--surface);border:2px dashed var(--f4)}
+.feria b{font-family:var(--display);font-size:1.15rem}
 
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pick{font:inherit;padding:16px 10px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-.pick .em{font-size:2.4rem;line-height:1}
-.pick .lt{font-family:var(--display);font-weight:800;font-size:1.35rem;min-height:1.3em}
-.pick.chosen{border-color:var(--accent)}
-.pick:disabled{cursor:default}
-.wbar{height:8px;border-radius:4px;background:var(--water);width:0;transition:width .6s;align-self:stretch}
-.hlist{display:grid;gap:8px;margin-top:8px}
-.hlist div{display:grid;grid-template-columns:1.8rem 1fr auto;gap:2px 8px;align-items:center}
-.hlist .bar{grid-column:2 / 4;height:7px;border-radius:4px;background:var(--water);min-width:3px}
-
-.form{display:grid;gap:14px}
-.form label{display:grid;gap:6px;font-weight:700}
-.form label output{font-family:var(--display);color:var(--accent)}
-select,input[type=number]{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:100%}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:560px){.two{grid-template-columns:1fr}}
-.result{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--surface-2)}
-.result p{margin:6px 0}
-.big{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1.1;color:var(--accent)}
-.meter{height:14px;border-radius:7px;background:var(--surface);overflow:hidden;margin:8px 0;position:relative}
-.meter i{display:block;height:100%;background:var(--accent);transition:width .4s}
-.formula{font-weight:700;background:var(--surface);border-radius:8px;padding:6px 10px;display:inline-block}
-
-/* Reflexiona */
-.intro{color:var(--muted);max-width:68ch}
-.rq{margin:20px 0}
-.rq label{display:block;font-weight:700;margin-bottom:8px;max-width:70ch}
-textarea{width:100%;min-height:120px;font:inherit;line-height:1.5;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--ink);resize:vertical}
-.status{font-size:.9rem;color:var(--muted);min-height:1.4em}
-
-/* Compruébalo */
-.lvls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:14px 0 18px}
-.lvls div{padding:8px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--lv)}
-.lvls b{display:block}
-.lvls span{font-size:.88rem;color:var(--muted)}
-.lv-conozco{--lv:#2f6fb3}.lv-comprendo{--lv:#14867a}.lv-aplico{--lv:#c47a10}.lv-analizo{--lv:#8a3f7b}
-.tag{display:inline-block;font-size:.82rem;font-weight:700;padding:2px 10px;border-radius:99px;color:#fff;background:var(--lv)}
-.qcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem;color:var(--muted)}
-.qtext{font-size:1.15rem;font-weight:700;margin:14px 0}
-.qopt{display:block;width:100%;text-align:left;font:inherit;padding:11px 14px;margin:8px 0;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
-.qopt:hover:not(:disabled){border-color:var(--accent)}
-.qopt.ok{background:var(--ok-bg);border-color:var(--ok)}
-.qopt.bad{background:var(--bad-bg);border-color:var(--bad)}
-.qopt:disabled{cursor:default}
-.qfb{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:var(--surface-2)}
-.qbar{display:flex;gap:4px;margin:10px 0 0}
-.qbar i{flex:1;height:5px;border-radius:3px;background:var(--line)}
-.qbar i.ok{background:var(--ok)} .qbar i.bad{background:var(--bad)} .qbar i.now{background:var(--accent)}
-.sum div.row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
-.sum .vd{font-weight:700}
-.sum .tip{grid-column:1 / -1;color:var(--muted);font-size:.92rem}
-.last{font-size:.92rem;color:var(--muted)}
-
-.foot{max-width:1080px;margin:0 auto;padding:22px 16px 40px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line)}
-.foot p{margin:4px 0;max-width:90ch}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .ir{animation:none}
-  *{transition:none!important}
-}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
+.status{color:var(--muted);font-size:.92rem;min-height:1.4em;margin-top:8px}
+.foot{color:var(--muted);font-size:.85rem;margin-top:22px}
+@media (max-width:520px){.summary{grid-template-columns:1fr}.ring{margin:0 auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in" id="topbar"></div></header>
+<header class="top"><div class="top-in">
+  <div class="brand"><svg viewBox="0 0 30 18" aria-hidden="true"><path d="M2 14 L10 4 L20 14 L28 4" fill="none" stroke="var(--f4)" stroke-width="3" stroke-linejoin="round"/><circle cx="2" cy="14" r="2.5" fill="var(--f1)"/><circle cx="10" cy="4" r="2.5" fill="var(--f2)"/><circle cx="20" cy="14" r="2.5" fill="var(--f3)"/><circle cx="28" cy="4" r="2.5" fill="var(--f5)"/></svg>Ruta del proyecto</div>
+  <button class="teamchip" id="teamchip" hidden></button>
+</div></header>
 <main id="app"></main>
-<footer class="foot">
-  <p>Material de apoyo para la feria de ciencias 2026–2027 «De los datos a la acción: cambio climático y uso responsable de recursos naturales». Biología 1°, Prof. Gabriel González Jiménez.</p>
-  <p>Fuentes: NASA GISS y NOAA (temperatura y CO₂), IPCC Sexto Informe de Evaluación (escenarios e impactos), CONAGUA (agua en México), Water Footprint Network (huella hídrica). Los datos están redondeados con fines educativos.</p>
-  <p>Tus respuestas se guardan solo en este dispositivo y navegador.</p>
-</footer>
 
 <script>
 (function(){
 'use strict';
+/* Cambia esta dirección por la de la guía publicada (con / al final). */
+var GUIDE_URL='https://gabrielgjg.github.io/clima-y-agua/';
+var FERIA=new Date(2027,0,22);
+
 var $=function(s,r){return (r||document).querySelector(s);};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
-function fmt(n,d){d=d||0;return Number(n).toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});}
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 
-/* ---------- Almacenamiento local ---------- */
-var KEY='clima-agua-feria-v1';
-var store={ref:{},quiz:{}};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){store.ref=p.ref||{};store.quiz=p.quiz||{};}}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
-
-/* ---------- Datos climáticos (aprox.) ---------- */
-var CLIM={
-  y:[1880,1890,1900,1910,1920,1930,1940,1950,1960,1970,1980,1990,2000,2010,2015,2020,2023,2024],
-  t:[-0.18,-0.25,-0.20,-0.33,-0.25,-0.12,0.05,-0.08,-0.02,0.02,0.20,0.38,0.45,0.68,0.88,1.01,1.17,1.28],
-  c:[291,294,296,300,303,307,311,311,317,326,339,354,369,390,401,414,421,424]
-};
-function interp(arr,yr){var ys=CLIM.y;if(yr<=ys[0])return arr[0];for(var i=1;i<ys.length;i++){if(yr<=ys[i]){var f=(yr-ys[i-1])/(ys[i]-ys[i-1]);return arr[i-1]+f*(arr[i]-arr[i-1]);}}return arr[arr.length-1];}
-var EVENTS=[
-  [1880,'Comienzan los registros de temperatura con suficientes estaciones en el mundo.'],
-  [1900,'Las fábricas y los trenes funcionan con carbón; empieza la era del petróleo.'],
-  [1950,'Después de la Segunda Guerra Mundial se multiplican los autos, las fábricas y las plantas eléctricas.'],
-  [1958,'Charles Keeling empieza a medir el CO₂ del aire en Mauna Loa, Hawái. Antes de esa fecha, el CO₂ se calcula con burbujas de aire atrapadas en el hielo antártico.'],
-  [1988,'Se crea el IPCC, el grupo de científicos de la ONU que estudia el cambio climático.'],
-  [2015,'Casi todos los países del mundo firman el Acuerdo de París.'],
-  [2024,'2024 fue el año más cálido registrado hasta ese momento.']
+var TEMAS=[
+  {id:'calentamiento',n:'Calentamiento global'},
+  {id:'invernadero',n:'Efecto invernadero'},
+  {id:'escenarios',n:'Impactos y escenarios futuros'},
+  {id:'agua',n:'Cuidado del agua: el problema'},
+  {id:'ahorro',n:'Soluciones y ahorro de agua'},
+  {id:'contaminacion',n:'Contaminación en la escuela'}
 ];
-var STOPS=[[-0.45,[8,48,107]],[-0.3,[33,113,181]],[-0.15,[107,174,214]],[0,[198,219,239]],[0.2,[252,187,161]],[0.5,[251,106,74]],[0.8,[203,24,29]],[1.3,[103,0,13]]];
-function tempColor(v){v=clamp(v,STOPS[0][0],STOPS[STOPS.length-1][0]);for(var i=1;i<STOPS.length;i++){if(v<=STOPS[i][0]){var a=STOPS[i-1],b=STOPS[i],f=(v-a[0])/(b[0]-a[0]);var c=a[1].map(function(x,k){return Math.round(x+f*(b[1][k]-x));});return 'rgb('+c.join(',')+')';}}return 'rgb(103,0,13)';}
+var GRUPOS=['A','B','C','D','E','F'];
 
-/* ---------- Niveles del mini quiz ---------- */
-var LV={
-  conozco:{n:'Conozco',d:'Recuerdo datos y conceptos clave.',tip:'Vuelve a leer la sección «Aprende», sobre todo los conceptos principales.'},
-  comprendo:{n:'Comprendo',d:'Explico con mis palabras por qué pasa.',tip:'Repasa «Aprende» e intenta explicar cada idea a alguien de tu familia.'},
-  aplico:{n:'Aplico',d:'Uso lo que aprendí en situaciones y cálculos.',tip:'Practica con los simuladores y calculadoras de «Explora» y revisa las operaciones.'},
-  analizo:{n:'Analizo',d:'Comparo, interpreto datos y saco conclusiones.',tip:'Observa otra vez las gráficas y datos de «Explora» y responde las preguntas de «Reflexiona».'}
-};
-var LV_ORDER=['conozco','comprendo','aplico','analizo'];
-
-/* ---------- Temas ---------- */
-var TOPICS=[
-{
- id:'calentamiento',emoji:'🌡️',color:'heat',short:'Calentamiento',
- title:'Calentamiento global',
- question:'¿Qué tanto se ha calentado el planeta y cómo lo sabemos?',
- learn:'<section><h3>Tiempo y clima no son lo mismo</h3><p>El <b>tiempo</b> es cómo está la atmósfera en un lugar y un momento: si hoy llueve, hace calor o hay viento. El <b>clima</b> es el promedio de esas condiciones en un lugar durante muchos años, por lo general 30 o más.</p><p>Por eso un día frío no dice nada sobre el clima, igual que una sola calificación no dice cuál es tu promedio del año.</p></section>'+
- '<section><h3>¿Qué es el calentamiento global?</h3><p>Es el aumento de la temperatura promedio de la superficie de todo el planeta, tierra y océanos juntos. Desde la época anterior a la industria (1850 a 1900), la Tierra se ha calentado cerca de 1.2 °C en promedio.</p><p class="dato"><b>Parece poco, pero no lo es.</b> Es un promedio de todo el planeta durante todo el año. En la última glaciación, cuando el hielo cubría gran parte de Norteamérica, la Tierra estaba solo unos 6 °C más fría que antes de la industria.</p></section>'+
- '<section><h3>Calentamiento global y cambio climático</h3><p>El calentamiento global es una parte del <b>cambio climático</b>. El cambio climático incluye el aumento de temperatura y todo lo que provoca: lluvias que cambian de temporada, sequías más largas, huracanes más intensos, olas de calor y el aumento del nivel del mar.</p></section>'+
- '<section><h3>¿Por qué está pasando?</h3><p>La causa principal es humana. Al quemar carbón, petróleo y gas para producir electricidad, mover autos y hacer funcionar fábricas, liberamos dióxido de carbono (CO₂) y otros gases que atrapan calor. La tala de bosques y la ganadería también suman.</p><p>Los científicos del IPCC concluyen que es indiscutible que la influencia humana ha calentado la atmósfera, los océanos y la tierra.</p></section>'+
- '<section><h3>Las pruebas</h3><ul><li>Termómetros en miles de estaciones, barcos y boyas desde hace más de 140 años, y satélites desde 1979.</li><li>El nivel del mar subió unos 20 cm entre 1901 y 2018.</li><li>Los glaciares se reducen en casi todo el mundo. En México, el glaciar Ayoloco del Iztaccíhuatl desapareció y fue declarado extinto en 2018.</li><li>Muchas especies de plantas y animales están cambiando las zonas donde viven y las fechas en que florecen o migran.</li></ul></section>',
- explore:[{k:'tempco2',t:'140 años de datos',h:'Mueve la barra para recorrer los años y compara la temperatura con el CO₂ del aire.'},{k:'tiempoclima',t:'¿Tiempo o clima?',h:'Decide si cada frase habla del tiempo o del clima.'}],
- reflect:[
-  'Si alguien dice «hoy hace frío, así que el calentamiento global no existe», ¿qué le responderías usando la diferencia entre tiempo y clima?',
-  'Observa la gráfica: ¿en qué periodo subió más rápido la temperatura? ¿Qué pasaba con el CO₂ en ese mismo periodo? ¿Crees que es coincidencia? Explica.',
-  '¿Qué cambios en el clima de tu colonia o municipio has notado tú, o te han contado tus familiares mayores?',
-  '¿Por qué un aumento de «solo» 1.2 °C en el promedio del planeta es un problema importante?'
- ],
- quiz:[
-  {lv:'conozco',q:'¿Qué es el calentamiento global?',o:['El aumento de la temperatura promedio de la superficie de todo el planeta','Que los veranos de mi ciudad sean más calurosos que antes','El agujero en la capa de ozono','El calor que el Sol produce cada año'],e:'Es un promedio de todo el planeta, tierra y océanos, durante muchos años; no lo que pasa en un solo lugar o temporada.'},
-  {lv:'conozco',q:'¿Cuál es la principal causa del calentamiento global actual?',o:['La quema de combustibles fósiles como carbón, petróleo y gas','Las erupciones volcánicas','El uso de celulares y computadoras','Los cambios en la órbita de la Luna'],e:'Al quemar combustibles fósiles se libera CO₂, el principal gas que está aumentando el efecto invernadero.'},
-  {lv:'comprendo',q:'¿Cuál de estos enunciados habla del clima y no del tiempo?',o:['En Jalisco la mayor parte de la lluvia cae entre junio y septiembre','Hoy en la tarde granizó en Tlaquepaque','Mañana amanecerá a 8 °C','Esta semana entra un frente frío'],e:'El clima describe lo que pasa en promedio durante muchos años; los otros enunciados describen momentos específicos, es decir, el tiempo.'},
-  {lv:'comprendo',q:'¿Por qué el calentamiento global y el cambio climático no son exactamente lo mismo?',o:['El calentamiento es el aumento de temperatura; el cambio climático incluye ese aumento y sus efectos en lluvias, sequías, huracanes y océanos','Son exactamente lo mismo con distinto nombre','El cambio climático solo ocurre en los polos','El calentamiento global es natural y el cambio climático es humano'],e:'El calentamiento es una parte del cambio climático, que abarca todos los cambios de largo plazo en el sistema climático.'},
-  {lv:'aplico',q:'En la gráfica, la temperatura de 1980 está cerca de +0.2 °C y la de 2020 cerca de +1.0 °C. ¿Cuánto subió, en promedio, cada década?',o:['Unos 0.2 °C por década','Unos 0.8 °C por década','Unos 0.08 °C por década','Unos 2 °C por década'],e:'Subió 0.8 °C en 40 años, es decir, en 4 décadas: 0.8 ÷ 4 = 0.2 °C por década.'},
-  {lv:'aplico',q:'Tu primo dice: «Este invierno hizo mucho frío, así que el planeta no se está calentando». ¿Qué le responderías?',o:['Un invierno frío en un lugar es tiempo; el calentamiento se mide con promedios de todo el planeta durante muchos años','Tiene razón: si hace frío, no hay calentamiento','El frío prueba que el planeta se calienta más rápido','Que el termómetro de su casa está descompuesto'],e:'Un solo invierno en un solo lugar no cambia la tendencia mundial de más de 140 años de registros.'},
-  {lv:'analizo',q:'El CO₂ pasó de unas 317 ppm en 1960 a unas 424 ppm en 2024, y en ese tiempo la temperatura también subió. ¿Cuál es la conclusión más razonable?',o:['Los dos aumentos están relacionados, y la ciencia lo explica con el efecto invernadero','Es una coincidencia sin explicación','La temperatura subió por otras causas y el CO₂ no influye','El CO₂ y la temperatura bajaron al mismo tiempo'],e:'Que dos cosas cambien juntas no basta para probar una causa, pero aquí además se conoce el mecanismo: el CO₂ absorbe calor. Por eso los científicos concluyen que hay una relación de causa y efecto.'},
-  {lv:'analizo',q:'¿Cuál de estas evidencias es la más confiable para saber si el planeta se está calentando?',o:['Registros de miles de estaciones, barcos y satélites durante más de 100 años','Un día muy caluroso en Guadalajara','Un video viral en redes sociales','Que en mi casa ahora usamos más el ventilador'],e:'Una buena evidencia usa muchos datos, de muchos lugares y durante mucho tiempo. Los otros ejemplos son casos aislados.'}
- ]
-},
-{
- id:'invernadero',emoji:'☀️',color:'amber',short:'Invernadero',
- title:'Efecto invernadero',
- question:'¿Cómo atrapan el calor algunos gases del aire?',
- learn:'<section><h3>Un planeta con cobija</h3><p>La luz del Sol atraviesa la atmósfera y calienta el suelo y los océanos. Después, la Tierra devuelve parte de esa energía en forma de <b>radiación infrarroja</b>, que es calor que no podemos ver.</p><p>Algunos gases del aire, llamados <b>gases de efecto invernadero</b>, absorben ese calor y lo devuelven en todas direcciones, también hacia la superficie. Funcionan como una cobija: no producen calor, pero evitan que se escape tan rápido.</p><p class="dato"><b>Sin efecto invernadero</b>, la temperatura promedio de la Tierra sería de unos −18 °C. Gracias a él es de unos 15 °C y puede haber agua líquida y vida.</p></section>'+
- '<section><h3>El problema: una cobija cada vez más gruesa</h3><p>El efecto invernadero natural es bueno. El problema es el <b>efecto invernadero aumentado</b>: al agregar más gases, se atrapa más calor. El CO₂ pasó de unas 280 partes por millón (ppm) antes de la industria a unas 424 ppm en 2024, el nivel más alto en al menos 2 millones de años.</p></section>'+
- '<section><h3>Los principales gases</h3><dl class="gl">'+
- '<div><dt>Dióxido de carbono (CO₂)</dt><dd>Quema de gasolina, diésel, gas y carbón; tala y quema de bosques; fabricación de cemento. Es el que más contribuye porque emitimos muchísimo y dura cientos de años en el aire.</dd></div>'+
- '<div><dt>Metano (CH₄)</dt><dd>Ganado, basureros, arrozales y fugas de gas natural. En sus primeros 20 años atrapa unas 80 veces más calor que la misma cantidad de CO₂.</dd></div>'+
- '<div><dt>Óxido nitroso (N₂O)</dt><dd>Fertilizantes en la agricultura y algunos procesos industriales. En un siglo atrapa unas 270 veces más calor que el CO₂.</dd></div>'+
- '<div><dt>Gases fluorados</dt><dd>Refrigeradores y aires acondicionados. Hay muy poco en el aire, pero algunos atrapan miles de veces más calor que el CO₂.</dd></div>'+
- '<div><dt>Vapor de agua</dt><dd>Viene de la evaporación natural. Aumenta cuando el planeta se calienta, y eso amplifica el calentamiento.</dd></div></dl></section>'+
- '<section><h3>No lo confundas con la capa de ozono</h3><p>La capa de ozono nos protege de la radiación ultravioleta del Sol. Su daño es otro problema, causado por gases que el mundo acordó eliminar con el Protocolo de Montreal en 1987. El efecto invernadero tiene que ver con el calor que no logra escapar al espacio.</p></section>',
- explore:[{k:'gh',t:'Simulador del efecto invernadero',h:'Cambia la cantidad de CO₂ o quita todos los gases y observa qué pasa con el calor y la temperatura.'},{k:'gases',t:'¿Qué gas sale de aquí?',h:'Elige el gas de efecto invernadero que produce principalmente cada actividad.'}],
- reflect:[
-  'Explica con tus palabras por qué el efecto invernadero natural es bueno para la vida y por qué el efecto invernadero aumentado es un problema.',
-  'El simulador es un modelo muy simple. ¿Qué cosas del planeta real crees que no está tomando en cuenta?',
-  'Escribe tres actividades de tu casa o de tu escuela que generan gases de efecto invernadero. ¿Cuál se podría cambiar más fácilmente?',
-  'Compara el efecto invernadero con un auto estacionado al sol con las ventanas cerradas. ¿En qué se parecen y en qué son diferentes?'
- ],
- quiz:[
-  {lv:'conozco',q:'¿Cuál de estos gases NO es de efecto invernadero?',o:['Oxígeno (O₂)','Dióxido de carbono (CO₂)','Metano (CH₄)','Vapor de agua'],e:'El oxígeno y el nitrógeno forman casi todo el aire, pero no atrapan de forma importante el calor infrarrojo.'},
-  {lv:'conozco',q:'¿Qué tipo de energía emite la superficie de la Tierra y atrapan los gases de efecto invernadero?',o:['Radiación infrarroja (calor)','Luz ultravioleta','Sonido','Electricidad'],e:'La Tierra recibe sobre todo luz visible del Sol y devuelve energía como radiación infrarroja, que los gases absorben.'},
-  {lv:'comprendo',q:'¿Qué pasaría si la Tierra no tuviera nada de efecto invernadero?',o:['Sería mucho más fría, con un promedio de unos −18 °C','Sería más agradable para vivir','No cambiaría nada','Sería mucho más caliente'],e:'El efecto invernadero natural mantiene el promedio cerca de 15 °C. Sin él, el agua estaría congelada casi en todas partes.'},
-  {lv:'comprendo',q:'¿Cuál es la diferencia entre el efecto invernadero y el daño a la capa de ozono?',o:['El efecto invernadero atrapa calor; la capa de ozono nos protege de la radiación ultravioleta. Son problemas distintos','Son el mismo problema','El agujero de ozono deja entrar el calor que calienta la Tierra','La capa de ozono produce los gases de efecto invernadero'],e:'Es una confusión muy común. El ozono filtra rayos ultravioleta; los gases de efecto invernadero retienen el calor infrarrojo.'},
-  {lv:'aplico',q:'Una familia deja de usar el auto para ir a la escuela y ahora camina. ¿Qué gas deja de emitir principalmente?',o:['Dióxido de carbono (CO₂)','Óxido nitroso (N₂O)','Gases fluorados','Oxígeno'],e:'La gasolina es un combustible fósil; al quemarla, el motor libera CO₂.'},
-  {lv:'aplico',q:'Antes de la industria el CO₂ estaba en 280 ppm. Si llegara a 560 ppm, ¿qué le habría pasado?',o:['Se habría duplicado','Habría aumentado 50 %','Se habría triplicado','Habría aumentado 280 veces'],e:'560 ÷ 280 = 2. Según el valor más probable del IPCC, duplicar el CO₂ calentaría el planeta unos 3 °C a largo plazo.'},
-  {lv:'analizo',q:'El metano dura menos años en el aire que el CO₂, pero atrapa mucho más calor por cada kilogramo. ¿Qué conclusión es correcta?',o:['Reducir el metano puede frenar el calentamiento rápidamente en las próximas décadas','El metano no importa porque dura poco','Solo hay que reducir el CO₂','El metano enfría el planeta'],e:'Como el metano es muy potente y desaparece en unos 12 años, recortarlo tiene efecto pronto. Aun así, hay que reducir el CO₂, que se acumula por siglos.'},
-  {lv:'analizo',q:'Cuando el planeta se calienta se evapora más agua, y el vapor de agua también atrapa calor. ¿Qué describe este proceso?',o:['Una retroalimentación que amplifica el calentamiento','Un proceso que detiene el calentamiento','Una reacción química que elimina el CO₂','Un error en las mediciones'],e:'Es una retroalimentación positiva: el efecto (más calor) produce más de su causa (más vapor), y el cambio se refuerza.'}
- ]
-},
-{
- id:'escenarios',emoji:'🧭',color:'plum',short:'Escenarios',
- title:'Impactos y escenarios futuros',
- question:'¿Qué está pasando ya y qué podría pasar según lo que decidamos?',
- learn:'<section><h3>Impactos que ya vivimos</h3><p>Con unos 1.2 °C de calentamiento ya se notan cambios: olas de calor más intensas y frecuentes, lluvias torrenciales, sequías más largas, incendios forestales, blanqueamiento de corales en el Caribe mexicano y pérdida de glaciares.</p><p>En México, las sequías bajan el nivel de presas y lagos, afectan la agricultura y el abasto de agua de las ciudades. El calor extremo daña la salud, sobre todo de bebés, personas mayores y quienes trabajan al aire libre.</p></section>'+
- '<section><h3>¿Qué es un escenario?</h3><p>Un escenario no es una profecía. Es una respuesta a la pregunta «¿qué pasaría si...?». Los científicos del IPCC calculan cómo sería el clima si la humanidad emitiera muchos, algunos o muy pocos gases de efecto invernadero en las próximas décadas.</p><p>Como el futuro depende de lo que decidamos, hay varios escenarios: desde uno de emisiones muy bajas hasta uno de emisiones muy altas.</p></section>'+
- '<section><h3>Cada décima de grado cuenta</h3><p>En el Acuerdo de París (2015) los países se comprometieron a mantener el calentamiento muy por debajo de 2 °C y a esforzarse por limitarlo a 1.5 °C. La diferencia parece pequeña, pero entre 1.5 y 2 °C los arrecifes de coral pasan de perder la mayor parte a casi desaparecer, y aumentan las personas expuestas a calor extremo y falta de agua.</p></section>'+
- '<section><h3>Mitigar y adaptarse</h3><p><b>Mitigar</b> es reducir las emisiones para que el calentamiento sea menor: energía solar y eólica, transporte público, cuidar los bosques. <b>Adaptarse</b> es prepararse para los cambios que ya no se pueden evitar: ciudades con más árboles y sombra, cuidar el agua, restaurar manglares que protegen las costas. Necesitamos las dos.</p></section>',
- explore:[{k:'sc',t:'Explorador de escenarios para 2100',h:'Elige un escenario de emisiones y compara sus impactos.'},{k:'cadena',t:'Cadena de causas y efectos',h:'Toca las tarjetas en el orden correcto para armar la cadena, desde la causa hasta el impacto.'}],
- reflect:[
-  '¿Por qué los científicos hablan de «escenarios» y no de una sola predicción del futuro?',
-  'Compara el escenario de emisiones muy bajas con el de muy altas. ¿Qué impacto te parece más preocupante para Jalisco y por qué?',
-  '¿Quiénes crees que sufren más los impactos del cambio climático: personas con más o con menos recursos, ciudades o comunidades rurales? Justifica tu respuesta.',
-  'Hacia 2095 tendrás unos 80 años. ¿Qué decisiones que se tomen hoy influirán en el escenario que vivirás?'
- ],
- quiz:[
-  {lv:'conozco',q:'¿Qué es un escenario climático?',o:['Una descripción de cómo podría ser el clima según la cantidad de gases que emitamos','Una predicción exacta de lo que va a pasar','El pronóstico del tiempo de la próxima semana','Una película sobre el futuro'],e:'Los escenarios responden «¿qué pasaría si...?». No son profecías: dependen de nuestras decisiones.'},
-  {lv:'conozco',q:'¿Cuál es la meta del Acuerdo de París?',o:['Mantener el calentamiento muy por debajo de 2 °C y esforzarse por limitarlo a 1.5 °C','Detener todo el calentamiento en 2025','Que la Tierra se enfríe 2 °C','Prohibir los autos en todo el mundo'],e:'Fue firmado en 2015 por casi todos los países del mundo.'},
-  {lv:'comprendo',q:'¿Por qué sube el nivel del mar con el calentamiento global?',o:['Se derrite el hielo de los glaciares que está sobre tierra y el agua del océano se expande al calentarse','Llueve más sobre el océano','Los ríos llevan más basura al mar','Se derrite el hielo que ya flota en el mar, y eso es lo único que lo hace subir'],e:'El hielo que ya flota casi no cambia el nivel al derretirse; lo que más influye es el hielo sobre tierra y la expansión del agua caliente.'},
-  {lv:'comprendo',q:'¿Por qué los escenarios no son predicciones seguras?',o:['Porque dependen de decisiones que la humanidad todavía no ha tomado','Porque los científicos no saben medir la temperatura','Porque el clima no tiene nada que ver con los gases','Porque cambian cada día como el pronóstico del tiempo'],e:'La física del clima se conoce bien; lo que no sabemos es cuántos gases emitiremos. Por eso hay varios escenarios.'},
-  {lv:'aplico',q:'En el escenario de emisiones intermedias el planeta se calentaría unos 2.7 °C, y en el de muy bajas unos 1.4 °C. ¿Cuál es la diferencia?',o:['1.3 °C','4.1 °C','1.9 °C','0.3 °C'],e:'2.7 − 1.4 = 1.3 °C. Esa diferencia significaría, por ejemplo, muchísimos más episodios de calor extremo.'},
-  {lv:'aplico',q:'Una comunidad costera de Veracruz quiere protegerse del aumento del nivel del mar y de las tormentas. ¿Qué medida de adaptación es más adecuada?',o:['Proteger y restaurar los manglares de la costa','Talar los manglares para construir más casas','Rellenar la playa con escombro','Esperar a que el mar baje solo'],e:'Los manglares frenan el oleaje, reducen la erosión y además guardan carbono: ayudan a adaptarse y a mitigar.'},
-  {lv:'analizo',q:'Un calor extremo que antes pasaba 1 vez cada 50 años ocurriría cerca de 9 veces con 1.5 °C de calentamiento y cerca de 39 veces con 4 °C. ¿Qué conclusión es la más correcta?',o:['Cada grado extra hace los extremos mucho más frecuentes; no da igual 1.5 que 4 °C','No hay diferencia importante entre los escenarios','Con 4 °C habría menos calor extremo','El calor extremo solo depende de la suerte'],e:'Los extremos aumentan mucho más rápido que el promedio. Por eso cada décima de grado que se evita cuenta.'},
-  {lv:'analizo',q:'¿Por qué las personas y los países que menos gases emiten suelen sufrir más los impactos del cambio climático?',o:['Porque tienen menos recursos para adaptarse, como agua almacenada, servicios de salud o viviendas frescas','Porque viven más cerca del Sol','Porque no les importa el ambiente','Porque los impactos solo ocurren en países pobres'],e:'A esto se le llama injusticia climática: quien menos contribuye al problema suele tener menos herramientas para enfrentarlo.'}
- ]
-},
-{
- id:'agua',emoji:'💧',color:'water',short:'Agua',
- title:'Cuidado del agua: el problema',
- question:'Si el planeta está lleno de agua, ¿por qué nos falta?',
- learn:'<section><h3>Mucha agua, poca disponible</h3><p>El 97.5 % del agua de la Tierra es salada. Solo el 2.5 % es dulce, y la mayor parte de esa agua dulce está congelada en glaciares y polos o guardada bajo tierra. El agua de ríos y lagos, la más fácil de usar, es una parte pequeñísima.</p></section>'+
- '<section><h3>El agua en México</h3><p>El agua no está repartida como la población. En el norte y el centro del país vive la mayoría de los mexicanos, cerca de 3 de cada 4, pero ahí hay alrededor de un tercio del agua renovable. En el sureste pasa lo contrario: hay mucha agua y menos habitantes.</p><p>En la zona metropolitana de Guadalajara, que incluye Tlaquepaque, más de la mitad del agua llega desde el Lago de Chapala, a unos 50 km. El resto viene de presas y de pozos que extraen agua de los acuíferos.</p></section>'+
- '<section><h3>¿Por qué hay escasez?</h3><ul><li><b>Sobreexplotación de acuíferos.</b> En muchas zonas se saca más agua del subsuelo de la que la lluvia logra recargar, y los pozos deben ser cada vez más profundos.</li><li><b>Contaminación.</b> Las descargas de fábricas, drenajes y basura ensucian ríos y lagos. El río Santiago, que pasa por el sureste de la zona metropolitana, es uno de los más contaminados del país.</li><li><b>Fugas.</b> Una parte importante del agua potable se pierde en tuberías viejas antes de llegar a las casas.</li><li><b>Cambio climático.</b> Con más calor se evapora más agua y las sequías son más largas.</li><li><b>Desigualdad.</b> Algunas colonias reciben agua todos los días y otras solo por tandeo o con pipas.</li></ul></section>'+
- '<section><h3>El agua que no ves</h3><p>Todo lo que usamos necesitó agua para producirse: la ropa, la comida, el papel. A esa agua «escondida» se le llama <b>agua virtual</b>, y la suma del agua que usa una persona, directa y escondida, es su <b>huella hídrica</b>.</p></section>',
- explore:[{k:'garrafon',t:'El planeta en un garrafón',h:'Avanza paso a paso para descubrir cuánta agua podemos usar realmente.'},{k:'huella',t:'¿Cuánta agua se escondió aquí?',h:'Elige cuál de los dos productos crees que necesitó más agua para producirse.'}],
- reflect:[
-  'Si el planeta tiene tanta agua, ¿por qué decimos que hay escasez? Explícalo usando el ejemplo del garrafón.',
-  '¿De dónde llega el agua a tu casa? ¿Has vivido cortes, tandeos o compra de pipas o garrafones? ¿Cómo afecta eso a tu familia?',
-  '¿Qué relación hay entre el cambio climático y el problema del agua en Jalisco?',
-  'Elige un producto que consumas casi todos los días y explica cómo podrías reducir su huella hídrica.'
- ],
- quiz:[
-  {lv:'conozco',q:'¿Qué porcentaje aproximado del agua del planeta es dulce?',o:['2.5 %','25 %','50 %','97.5 %'],e:'El 97.5 % es salada. Y de ese 2.5 % dulce, casi todo está congelado o bajo tierra.'},
-  {lv:'conozco',q:'¿Qué es un acuífero?',o:['Una capa del subsuelo que guarda agua entre rocas, arena o grava','Un lago artificial','Una planta que limpia el agua','Un tubo de la red de agua potable'],e:'De los acuíferos se extrae agua con pozos. Se recargan muy lentamente con la lluvia que se infiltra.'},
-  {lv:'comprendo',q:'Si hay tanta agua en la Tierra, ¿por qué se habla de escasez?',o:['Porque casi toda es salada o está congelada, y la disponible está mal repartida y a veces contaminada','Porque el agua desaparece del planeta','Porque el agua salada se puede beber pero no nos gusta','Porque ya no llueve en ningún lugar'],e:'El agua no desaparece del planeta, pero la que podemos usar es poca, no está donde vive más gente y se contamina.'},
-  {lv:'comprendo',q:'¿Qué significa sobreexplotar un acuífero?',o:['Sacar más agua de la que la lluvia logra recargar','Limpiarlo demasiadas veces','Construir pozos poco profundos','Usar su agua solo para la agricultura'],e:'Si sale más agua de la que entra, el nivel baja, los pozos se secan y en algunas ciudades hasta se hunde el suelo.'},
-  {lv:'aplico',q:'Si toda el agua del planeta fueran 20 litros y el 2.5 % fuera dulce, ¿cuánta agua dulce habría?',o:['0.5 litros','2.5 litros','5 litros','0.05 litros'],e:'20 × 0.025 = 0.5 L, es decir, medio litro de un garrafón de 20.'},
-  {lv:'aplico',q:'Una camiseta de algodón necesita unos 2,500 L de agua. Si compras 4 camisetas al año en lugar de 8, ¿cuánta agua virtual dejas de usar?',o:['10,000 L','2,500 L','20,000 L','4,000 L'],e:'4 camisetas menos × 2,500 L = 10,000 L, lo mismo que 500 garrafones.'},
-  {lv:'analizo',q:'En el norte y centro de México vive la mayoría de la población, pero ahí hay menos agua renovable. ¿Qué problema produce esto?',o:['Se sobreexplotan los acuíferos y hay que traer agua desde lejos','Sobra agua en las ciudades del norte','Las ciudades del sureste se quedan sin agua','Ninguno, porque el agua llega sola'],e:'Por eso muchas ciudades bombean agua desde lagos o presas lejanos, como Guadalajara desde Chapala, y extraen de más en los acuíferos.'},
-  {lv:'analizo',q:'Una ciudad pierde una gran parte de su agua en fugas de la red. ¿Qué acción ataca directamente la causa de ese problema?',o:['Reparar y renovar las tuberías','Comprar más garrafones','Perforar más pozos','Pedir a las familias que se bañen menos'],e:'Ahorrar en casa ayuda en general, pero si el agua se pierde en la red, la solución de fondo es repararla. Perforar más pozos agravaría la sobreexplotación.'}
- ]
-},
-{
- id:'ahorro',emoji:'🪣',color:'leaf',short:'Ahorro',
- title:'Soluciones y técnicas de ahorro de agua',
- question:'¿Qué podemos hacer en casa, en la escuela y en la comunidad?',
- learn:'<section><h3>Usar menos</h3><p>Duchas cortas, cerrar la llave mientras te enjabonas o te cepillas, usar regaderas e inodoros ahorradores y reparar fugas.</p><p class="dato"><b>Las gotas suman.</b> Una llave que gotea una vez por segundo puede tirar unos 30 litros al día: más de 10 mil litros al año.</p></section>'+
- '<section><h3>Reutilizar</h3><p>El <b>agua gris</b> es la que ya se usó en la regadera, el lavabo o la lavadora. Sin tratarla no sirve para beber ni cocinar, pero sí para el inodoro, trapear o lavar el patio. El agua fría que sale mientras se calienta la regadera se puede juntar en una cubeta.</p></section>'+
- '<section><h3>Captar agua de lluvia</h3><p>El techo recoge la lluvia y las canaletas la llevan a un filtro que separa hojas y tierra. Se desecha la primera agua, que arrastra el polvo del techo, y el resto se guarda en un tinaco o una cisterna. En Jalisco casi toda la lluvia cae entre junio y septiembre, así que guardarla ayuda en los meses secos.</p><p class="dato"><b>Las matemáticas son sencillas:</b> 1 mm de lluvia sobre 1 m² de techo es 1 litro de agua. Se multiplica por un coeficiente, cercano a 0.8, porque parte del agua se pierde.</p></section>'+
- '<section><h3>Proteger</h3><p>Cuidar los bosques y zonas donde el agua se infiltra al subsuelo, como el Bosque La Primavera; no tirar basura ni aceite al drenaje; tratar las aguas residuales. En el campo, el riego por goteo lleva el agua directo a la raíz y desperdicia mucho menos que inundar los surcos.</p></section>'+
- '<section><h3>No todo depende de ti</h3><p>Los hábitos personales importan, pero en México la agricultura usa cerca de 3 de cada 4 litros que se extraen, y muchas ciudades pierden agua en fugas de la red pública. Por eso también se necesitan decisiones de gobiernos, agricultores y empresas. Tu papel incluye informarte, proponer soluciones y exigirlas.</p></section>',
- explore:[{k:'consumo',t:'Mi consumo de agua en el baño',h:'Ajusta los datos a tus hábitos y compara con hábitos ahorradores.'},{k:'lluvia',t:'Calculadora de captación de lluvia',h:'Calcula cuánta agua podría captar un techo de tu escuela o de tu casa en un año.'}],
- reflect:[
-  '¿Qué tres hábitos de tu casa podrías cambiar esta semana? Según la calculadora, ¿cuánta agua ahorrarías en un año?',
-  'Si tu escuela captara agua de lluvia, ¿para qué la usarías? ¿Para qué no sería seguro usarla sin tratamiento?',
-  '¿Por qué es importante que las soluciones no dependan solo de cada persona, sino también del gobierno, el campo y las empresas?',
-  'Diseña una campaña breve para ahorrar agua en tu escuela: escribe un eslogan, una acción concreta y cómo medirías si funcionó.'
- ],
- quiz:[
-  {lv:'conozco',q:'¿Qué es el riego por goteo?',o:['Un sistema que aplica el agua poco a poco directamente en la raíz de las plantas','Regar con manguera a mediodía','Inundar el terreno de cultivo','Esperar a que llueva'],e:'Reduce mucho la evaporación y el desperdicio. Es importante porque la agricultura usa la mayor parte del agua en México.'},
-  {lv:'conozco',q:'¿Qué es el agua gris?',o:['Agua ya usada en regadera, lavabo o lavadora que puede reutilizarse en algunas tareas','Agua contaminada con químicos industriales','Agua de lluvia','Agua del drenaje del inodoro'],e:'Sirve para el inodoro, trapear o el patio. El agua del inodoro se llama agua negra y no se reutiliza en casa.'},
-  {lv:'comprendo',q:'En un sistema de captación de lluvia, ¿por qué conviene desechar la primera agua que cae?',o:['Porque arrastra el polvo, las hojas y la suciedad acumulados en el techo','Porque es agua salada','Porque cae muy rápido','Porque tiene más oxígeno'],e:'Por eso los sistemas tienen un separador de primeras lluvias antes del tinaco o la cisterna.'},
-  {lv:'comprendo',q:'¿Por qué es importante reparar una llave que gotea si «solo son gotas»?',o:['Porque una gota por segundo suma unos 30 L al día, más de 10 mil litros al año','Porque el ruido molesta','Porque el agua se enfría','No es importante, son muy pocas gotas'],e:'30 L × 365 días ≈ 11,000 L. Las pérdidas pequeñas pero constantes suman mucho.'},
-  {lv:'aplico',q:'Un techo de 50 m² recibe 900 mm de lluvia al año. Con un coeficiente de 0.8, ¿cuánta agua se podría captar?',o:['36,000 L','45,000 L','4,500 L','720 L'],e:'50 × 900 × 0.8 = 36,000 L, unos 1,800 garrafones de 20 L.'},
-  {lv:'aplico',q:'Antes te bañabas 10 minutos con una regadera de 12 L por minuto. Ahora te bañas 5 minutos con una ahorradora de 6 L por minuto. ¿Cuánta agua ahorras en cada baño?',o:['90 L','60 L','30 L','120 L'],e:'Antes: 10 × 12 = 120 L. Ahora: 5 × 6 = 30 L. Ahorro: 120 − 30 = 90 L.'},
-  {lv:'analizo',q:'Tu escuela solo tiene dinero para una acción este mes. Los baños tienen fugas que tiran unos 500 L al día. ¿Qué conviene hacer primero?',o:['Reparar las fugas de los baños, porque el ahorro es grande, seguro y medible','Imprimir carteles para pedir que cierren las llaves','Comprar plantas decorativas','Pintar los baños'],e:'Las campañas ayudan, pero 500 L al día son unos 95,000 L en un ciclo escolar de 190 días. Atacar primero la mayor pérdida es lo más eficaz.'},
-  {lv:'analizo',q:'¿Se puede beber directamente el agua de lluvia captada en el techo de la escuela?',o:['No sin tratarla: necesita filtrarse y desinfectarse; sin tratamiento sirve para el inodoro, el riego o la limpieza','Sí, el agua de lluvia siempre es pura','Sí, si se guarda en un tinaco nuevo','No, el agua de lluvia no sirve para nada'],e:'La lluvia arrastra polvo, contaminantes del aire y suciedad del techo. Para beberla hay que potabilizarla.'}
- ]
-},
-{
- id:'contaminacion',emoji:'♻️',color:'soil',short:'Contaminación',
- title:'Contaminación en la escuela',
- question:'¿Qué contaminamos en la escuela y cómo lo evitamos?',
- learn:'<section><h3>¿Qué es contaminar?</h3><p>Contaminar es agregar al ambiente sustancias, objetos o energía que dañan a los seres vivos o a su entorno. En la escuela también contaminamos, muchas veces sin darnos cuenta.</p></section>'+
- '<section><h3>Contaminación en la escuela</h3><dl class="gl">'+
- '<div><dt>Residuos sólidos</dt><dd>Envolturas, botellas de PET, unicel y restos de comida. Si se mezclan, casi nada se puede aprovechar.</dd></div>'+
- '<div><dt>Agua</dt><dd>Basura en coladeras, aceite y productos de limpieza que se van al drenaje, llaves que se quedan abiertas.</dd></div>'+
- '<div><dt>Aire</dt><dd>Quema de basura y hojas, autos con el motor encendido a la hora de la entrada y la salida.</dd></div>'+
- '<div><dt>Ruido</dt><dd>Gritos, bocinas y tráfico que dificultan concentrarse y aprender.</dd></div>'+
- '<div><dt>Visual</dt><dd>Basura acumulada, paredes rayadas, exceso de anuncios.</dd></div></dl></section>'+
- '<section><h3>La basura también calienta el planeta</h3><p>Los restos de comida enterrados en un basurero se pudren sin oxígeno y producen metano. Fabricar plásticos requiere petróleo y energía, y transportar la basura quema combustible. Quemarla libera CO₂ y partículas tóxicas.</p></section>'+
- '<section><h3>Primero evitar, después reciclar</h3><p>La mejor basura es la que no se genera. El orden recomendado es:</p><ol class="seq"><li><b>Rechazar</b> lo que no necesitas, como popotes o bolsas.</li><li><b>Reducir</b> lo que consumes y desechas.</li><li><b>Reutilizar</b> envases, hojas y materiales.</li><li><b>Reciclar</b> lo que ya no puedes usar, separado y limpio.</li></ol></section>'+
- '<section><h3>Separar para aprovechar</h3><p>En Jalisco la separación básica es en tres grupos: <b>orgánicos</b> (restos de comida y de jardín), <b>reciclables</b> (PET, latas, papel, cartón, vidrio) y <b>no reciclables o sanitarios</b> (pañuelos usados, envolturas metalizadas, unicel sucio). Las pilas, los aparatos electrónicos y las medicinas son <b>residuos especiales</b> y van a centros de acopio.</p></section>',
- explore:[{k:'separa',t:'Separa la basura del recreo',h:'Elige el bote correcto para cada residuo.'},{k:'residuos',t:'¿Cuánta basura genera mi grupo?',h:'Ajusta los datos de tu grupo y descubre cuánto se acumula en un ciclo escolar.'}],
- reflect:[
-  'Observa la basura de tu salón después del recreo. ¿Qué tipo de residuo es más abundante? ¿Por qué crees que pasa?',
-  '¿Por qué «reducir» está antes que «reciclar» en el orden recomendado?',
-  '¿Qué tiene que ver la basura de la escuela con el cambio climático?',
-  'Propón una solución realista para un problema de contaminación de tu escuela: ¿qué harías, quiénes participarían y cómo sabrías si funcionó?'
- ],
- quiz:[
-  {lv:'conozco',q:'¿Cuál de estos es un residuo especial que no debe ir a la basura común?',o:['Una pila','Una cáscara de plátano','Una botella de PET','Una hoja de papel'],e:'Las pilas contienen metales que pueden contaminar el suelo y el agua. Se llevan a centros de acopio.'},
-  {lv:'conozco',q:'¿Cuál es el orden recomendado para manejar los residuos?',o:['Rechazar, reducir, reutilizar, reciclar','Reciclar, reducir, rechazar, reutilizar','Tirar, quemar, enterrar, reciclar','Reutilizar, reciclar, rechazar, reducir'],e:'Primero se evita generar basura; al final se recicla lo que ya no se puede usar.'},
-  {lv:'comprendo',q:'¿Por qué los restos de comida en un basurero contribuyen al cambio climático?',o:['Al pudrirse sin oxígeno producen metano, un gas de efecto invernadero','Porque huelen mal','Porque atraen moscas','No contribuyen, son naturales'],e:'Separarlos para hacer composta evita ese metano y produce abono para las plantas.'},
-  {lv:'comprendo',q:'¿Por qué es importante enjuagar y separar los residuos reciclables?',o:['Porque si están sucios o mezclados pierden valor y terminan en el basurero','Porque así pesan más','Porque lo pide el camión de la basura, sin otra razón','No importa, en la planta separan todo'],e:'Un material limpio y separado se puede vender y transformar; uno mezclado con comida casi nunca se aprovecha.'},
-  {lv:'aplico',q:'En un grupo de 35 alumnos, cada quien compra una botella de PET al día. ¿Cuántas botellas junta el grupo en una semana de 5 días?',o:['175','35','70','350'],e:'35 × 5 = 175 botellas por semana, unas 6,650 en un ciclo escolar de 38 semanas.'},
-  {lv:'aplico',q:'En la cooperativa se venden muchas bebidas en botella y el bebedero no funciona. ¿Cuál es la mejor solución?',o:['Reparar el bebedero y promover que cada quien lleve su termo','Poner más botes de basura','Vender botellas más pequeñas','Quemar las botellas al final del día'],e:'Así se reduce la basura desde el origen. Quemar plástico contamina el aire y daña la salud.'},
-  {lv:'analizo',q:'Propuesta A: campaña para reciclar botellas de PET. Propuesta B: que cada alumno use termo y funcione un bebedero. ¿Cuál reduce más los residuos y por qué?',o:['La B, porque evita que la botella exista; reducir está antes que reciclar','La A, porque reciclar siempre es lo mejor','Las dos dan exactamente el mismo resultado','Ninguna sirve'],e:'Reciclar ayuda, pero fabricar, transportar y reciclar una botella gasta energía y agua. Evitarla es mejor.'},
-  {lv:'analizo',q:'Después de un mes de separar residuos, la basura no reciclable no disminuyó, pero aumentaron los reciclables separados. ¿Qué conclusión es la más razonable?',o:['La separación funciona, pero falta reducir lo que se genera, como las envolturas metalizadas','La separación no sirve para nada','Ya no hay ningún problema de basura','Hay que dejar de separar'],e:'Separar mejora el aprovechamiento; para que baje lo que va al basurero hay que cambiar lo que compramos y consumimos.'}
- ]
-}
+/* g: enlace a la guía (a = Aprende/Explora, r = Reflexiona, q = Compruébalo) */
+var PHASES=[
+ {n:'Introducción al tema',m:'M1 y M2',d:'30 nov – 1 dic',start:new Date(2026,10,30),c:'--f1',
+  desc:'Se arma el equipo, se descubre qué saben y qué quieren saber, y se define la pregunta que van a investigar.',
+  tasks:[
+   {id:'1a',t:'Formamos el equipo y asignamos los roles',r:'Coordinador'},
+   {id:'1b',t:'Llenamos la tabla SQA: qué sabemos y qué queremos saber',r:'Secretario'},
+   {id:'1c',t:'Exploramos «Aprende» y «Explora» de nuestro tema en la guía',r:'Todo el equipo',g:1},
+   {id:'1d',t:'Escribimos nuestra pregunta de indagación',r:'Analista'},
+   {id:'1e',t:'Escribimos 3 preguntas específicas para investigar',r:'Todo el equipo'}
+  ]},
+ {n:'Diseño de la investigación',m:'M3 a M5',d:'2 – 7 dic',start:new Date(2026,11,2),c:'--f2',
+  desc:'Se reparte la investigación, se reúne información confiable y se diseña el experimento o demostración.',
+  tasks:[
+   {id:'2a',t:'Hicimos el plan: qué investiga cada quien y en qué fuentes',r:'Coordinador'},
+   {id:'2b',t:'Cada integrante trajo su investigación en fichas',r:'Secretario lo registra'},
+   {id:'2c',t:'Respondimos las preguntas de «Reflexiona» de la guía',r:'Todo el equipo',g:1},
+   {id:'2d',t:'Elegimos nuestro experimento o demostración',r:'Todo el equipo'},
+   {id:'2e',t:'Escribimos hipótesis y procedimiento en la V de Gowin',r:'Analista'},
+   {id:'2f',t:'Hicimos la lista de materiales y quién trae cada uno',r:'Encargado de materiales'}
+  ]},
+ {n:'Organizar y estructurar las respuestas',m:'M6 a M10',d:'8 – 16 dic',start:new Date(2026,11,8),c:'--f3',
+  desc:'Se prueba el experimento, se analizan los datos, se prepara la exposición y se corrige con la retroalimentación.',
+  tasks:[
+   {id:'3a',t:'Realizamos la primera prueba del experimento',r:'Encargado de materiales'},
+   {id:'3b',t:'Registramos los datos en una tabla y tomamos fotos',r:'Secretario'},
+   {id:'3c',t:'Hicimos la gráfica y los cálculos',r:'Analista'},
+   {id:'3d',t:'Completamos la V de Gowin con la conclusión',r:'Analista'},
+   {id:'3e',t:'Hicimos el mini quiz de la guía y repasamos lo que faltó',r:'Todo el equipo',g:1},
+   {id:'3f',t:'Escribimos el guion: qué es, qué encontramos, qué reflexionamos y la demostración',r:'Todo el equipo'},
+   {id:'3g',t:'Hicimos el boceto del telón en una hoja',r:'Diseñador'},
+   {id:'3h',t:'Ensayamos ante otro equipo y recibimos su coevaluación',r:'Todo el equipo'},
+   {id:'3i',t:'Corregimos el experimento, el guion y el boceto',r:'Coordinador'}
+  ]},
+ {n:'Presentación de resultados',m:'M11 a M13 y feria',d:'17 dic – 22 ene',start:new Date(2026,11,17),c:'--f4',
+  desc:'Cada equipo presenta ante el grupo, se elige al representante y todo el grupo prepara el telón y la feria.',
+  tasks:[
+   {id:'4a',t:'Presentamos ante el grupo en 5 minutos',r:'Todo el equipo'},
+   {id:'4b',t:'Ensayamos la exposición completa con experimento y telón',r:'Equipo representante',rep:true},
+   {id:'4c',t:'Apoyamos al equipo representante en sus ensayos',r:'Todo el equipo',rep:false},
+   {id:'4d',t:'Ayudamos a trazar, pintar y fijar el telón del grupo',r:'Diseñador coordina'},
+   {id:'4e',t:'Sabemos qué comisión nos toca el día de la feria',r:'Coordinador'},
+   {id:'4f',t:'Participamos en la feria del 22 de enero',r:'Todo el equipo'}
+  ]},
+ {n:'Metacognición',m:'M14',d:'25 – 29 ene',start:new Date(2027,0,25),c:'--f5',
+  desc:'Se revisa lo aprendido, cómo se trabajó y qué se puede hacer después del proyecto.',
+  tasks:[
+   {id:'5a',t:'Hicimos la autoevaluación',r:'Cada integrante'},
+   {id:'5b',t:'Hicimos la coevaluación del equipo',r:'Cada integrante'},
+   {id:'5c',t:'Escribimos la reflexión final: qué aprendí, qué cambiaría y qué acción puedo hacer',r:'Cada integrante'}
+  ]}
 ];
 
-/* ---------- Barra superior ---------- */
-function buildTop(){
-  $('#topbar').innerHTML='<a class="brand" href="#inicio"><i aria-hidden="true"></i>Clima y agua</a><nav class="topnav" aria-label="Temas">'+
-    TOPICS.map(function(t){return '<a href="#'+t.id+'" data-id="'+t.id+'" style="--accent:var(--'+t.color+')" title="'+t.title+'"><span aria-hidden="true">'+t.emoji+'</span> <span class="tx">'+t.short+'</span></a>';}).join('')+'</nav>';
-}
-function updateNav(id){$$('.topnav a').forEach(function(a){if(a.dataset.id===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+var KEY='ruta-proyecto-feria-v1';
+var st={team:null,done:{},rep:false};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){st.team=p.team||null;st.done=p.done||{};st.rep=!!p.rep;}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 
-/* ---------- Inicio ---------- */
-function stripesHTML(){var s='';for(var y=1880;y<=2024;y++){s+='<span style="background:'+tempColor(interp(CLIM.t,y))+'"></span>';}return s;}
-function progHTML(t){
-  var r=(store.ref[t.id]||[]).filter(function(x){return x&&x.trim();}).length;
-  var q=store.quiz[t.id];
-  return '<span class="'+(r===t.reflect.length?'done':'')+'">Reflexiones: '+r+' de '+t.reflect.length+'</span>'+
-         '<span class="'+(q?'done':'')+'">'+(q?'Quiz: '+q.score+' de '+q.total:'Quiz pendiente')+'</span>';
-}
-function renderHome(){
-  document.documentElement.style.setProperty('--accent','var(--water)');
-  document.title='Clima y agua: guía interactiva';
-  app.innerHTML='<section class="hero">'+
-    '<div class="stripes" aria-hidden="true">'+stripesHTML()+'</div>'+
-    '<div class="stripe-axis"><span>1880</span><span>2024</span></div>'+
-    '<p class="stripe-cap">Cada franja es un año. Azul: más frío que el promedio de 1951 a 1980. Rojo: más cálido. Tendencia aproximada con datos de la NASA.</p>'+
-    '<h1>El clima está cambiando. El agua también.</h1>'+
-    '<p class="lead">Seis temas para entender el cambio climático y el problema del agua. En cada uno puedes leer, experimentar con simuladores, reflexionar y comprobar qué tanto aprendiste.</p></section>'+
-    '<section class="topics" aria-label="Temas">'+TOPICS.map(function(t){
-      return '<a class="tile" href="#'+t.id+'" style="--accent:var(--'+t.color+')"><span class="emo" aria-hidden="true">'+t.emoji+'</span><h2>'+t.title+'</h2><p>'+t.question+'</p><div class="prog">'+progHTML(t)+'</div></a>';
-    }).join('')+'</section>'+
-    '<section class="howto"><h2>Cómo trabajar cada tema</h2><ol>'+
-    '<li><b>Aprende</b><span>Lee los conceptos clave y los datos más importantes.</span></li>'+
-    '<li><b>Explora</b><span>Usa los simuladores, gráficas y calculadoras para ver el tema en acción.</span></li>'+
-    '<li><b>Reflexiona</b><span>Responde preguntas de análisis. Se guardan en tu dispositivo y puedes copiarlas a tu cuaderno.</span></li>'+
-    '<li><b>Compruébalo</b><span>Un mini quiz para saber qué conoces, comprendes, aplicas y analizas. No es examen: es para ti.</span></li>'+
-    '</ol></section>';
-}
-
-/* ---------- Página de tema ---------- */
-var STEP_NAMES=['Aprende','Explora','Reflexiona','Compruébalo'];
-function renderTopic(t){
-  document.documentElement.style.setProperty('--accent','var(--'+t.color+')');
-  document.title=t.title+' · Clima y agua';
-  app.innerHTML='<div class="thead"><div class="emo" aria-hidden="true">'+t.emoji+'</div><h1>'+t.title+'</h1><p class="q">'+t.question+'</p></div>'+
-    '<div class="steps" role="tablist" aria-label="Pasos del tema">'+STEP_NAMES.map(function(n,i){return '<button role="tab" data-s="'+i+'" aria-selected="false"><b>'+(i+1)+'</b>'+n+'</button>';}).join('')+'</div>'+
-    '<div class="panel" id="panel" role="tabpanel"></div>';
-  $$('.steps button').forEach(function(b){b.onclick=function(){showStep(t,+b.dataset.s,true);};});
-  showStep(t,0,false);
-}
-function showStep(t,i,scroll){
-  $$('.steps button').forEach(function(b){b.setAttribute('aria-selected',String(+b.dataset.s===i));});
-  var panel=$('#panel');
-  if(i===0){panel.innerHTML='<div class="learn">'+t.learn+'</div>';}
-  if(i===1){
-    panel.innerHTML=t.explore.map(function(w){return '<article class="lab"><header><h3>'+w.t+'</h3><p class="how">'+w.h+'</p></header><div class="body" data-w="'+w.k+'"></div></article>';}).join('');
-    $$('[data-w]',panel).forEach(function(el){WIDGETS[el.dataset.w](el);});
-  }
-  if(i===2){renderReflect(t,panel);}
-  if(i===3){renderQuiz(t,panel);}
-  var nav=document.createElement('div');nav.className='panel-next';
-  if(i<3){var b=document.createElement('button');b.className='btn';b.textContent='Siguiente: '+STEP_NAMES[i+1];b.onclick=function(){showStep(t,i+1,true);};nav.appendChild(b);}
-  else{var idx=TOPICS.indexOf(t);var nx=TOPICS[(idx+1)%TOPICS.length];var a=document.createElement('a');a.className='btn ghost';a.href='#inicio';a.textContent='Volver a los temas';nav.appendChild(a);var a2=document.createElement('a');a2.className='btn';a2.href='#'+nx.id;a2.textContent='Siguiente tema: '+nx.title;nav.appendChild(a2);}
-  panel.appendChild(nav);
-  if(scroll){$('.steps').scrollIntoView({block:'start'});}
-}
-
-/* ---------- Reflexiona ---------- */
-function renderReflect(t,panel){
-  var arr=store.ref[t.id]||[];
-  panel.innerHTML='<p class="intro">No hay respuestas correctas o incorrectas: lo importante es que expliques tus ideas con lo que aprendiste y con ejemplos de tu vida. Tus respuestas se guardan solas en este dispositivo.</p>'+
-    t.reflect.map(function(q,i){return '<div class="rq"><label for="rf'+i+'">'+(i+1)+'. '+q+'</label><textarea id="rf'+i+'" data-i="'+i+'" placeholder="Escribe aquí tu respuesta"></textarea></div>';}).join('')+
-    '<p class="status" aria-live="polite"></p><div class="row-btns"><button class="btn ghost" id="rf-copy">Copiar mis respuestas</button></div>';
-  var status=$('.status',panel),timer=null;
-  $$('textarea',panel).forEach(function(ta){
-    ta.value=arr[+ta.dataset.i]||'';
-    ta.addEventListener('input',function(){
-      if(!store.ref[t.id])store.ref[t.id]=[];
-      store.ref[t.id][+ta.dataset.i]=ta.value;
-      clearTimeout(timer);timer=setTimeout(function(){save();status.textContent='Guardado en este dispositivo.';},400);
-    });
-  });
-  $('#rf-copy',panel).onclick=function(){
-    var txt=t.title+'\n\n'+t.reflect.map(function(q,i){return (i+1)+'. '+q+'\n'+(((store.ref[t.id]||[])[i])||'(sin responder)');}).join('\n\n');
-    function done(){status.textContent='Respuestas copiadas. Pégalas en tu cuaderno digital o en un documento.';}
-    function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){status.textContent='No se pudo copiar automáticamente.';}document.body.removeChild(ta);}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback);}else{fallback();}
-  };
-}
-
-/* ---------- Compruébalo ---------- */
-function renderQuiz(t,panel){
-  var qs=t.quiz.map(function(q){return {lv:q.lv,q:q.q,e:q.e,opts:shuffle(q.o.map(function(txt,k){return {txt:txt,ok:k===0};}))};});
-  var cur=0,res=[];
-  var last=store.quiz[t.id];
-  panel.innerHTML='<p class="intro">Esto no es un examen con calificación. Sirve para que sepas qué dominas y qué te conviene repasar. Hay dos preguntas de cada nivel:</p>'+
-    '<div class="lvls">'+LV_ORDER.map(function(k){return '<div class="lv-'+k+'"><b>'+LV[k].n+'</b><span>'+LV[k].d+'</span></div>';}).join('')+'</div>'+
-    (last?'<p class="last">Tu último intento: '+last.score+' de '+last.total+'.</p>':'')+
-    '<div id="qbox"></div>';
-  var box=$('#qbox',panel);
-  function bar(){return '<div class="qbar" aria-hidden="true">'+qs.map(function(_,i){return '<i class="'+(i<cur?(res[i]?'ok':'bad'):(i===cur?'now':''))+'"></i>';}).join('')+'</div>';}
-  function show(){
-    var q=qs[cur];
-    box.innerHTML='<div class="qcard"><div class="qmeta"><span class="tag lv-'+q.lv+'">'+LV[q.lv].n+'</span><span>Pregunta '+(cur+1)+' de '+qs.length+'</span></div>'+bar()+
-      '<p class="qtext">'+q.q+'</p><div class="qopts">'+q.opts.map(function(o,k){return '<button class="qopt" data-k="'+k+'">'+o.txt+'</button>';}).join('')+'</div>'+
-      '<div class="qfb" hidden aria-live="polite"></div><div class="panel-next" hidden id="qnext"><button class="btn">'+(cur<qs.length-1?'Siguiente pregunta':'Ver mi resultado')+'</button></div></div>';
-    $$('.qopt',box).forEach(function(b){b.onclick=function(){answer(+b.dataset.k);};});
-  }
-  function answer(k){
-    var q=qs[cur],ok=q.opts[k].ok;res[cur]=ok;
-    $$('.qopt',box).forEach(function(b,i){b.disabled=true;if(q.opts[i].ok)b.classList.add('ok');else if(i===k)b.classList.add('bad');});
-    var fb=$('.qfb',box);fb.hidden=false;fb.innerHTML=(ok?'<b>¡Correcto!</b> ':'<b>No exactamente.</b> La respuesta correcta está marcada en verde. ')+q.e;
-    var nx=$('#qnext',box);nx.hidden=false;var btn=$('button',nx);btn.focus();
-    btn.onclick=function(){if(cur<qs.length-1){cur++;show();}else{summary();}};
-  }
-  function summary(){
-    var by={},score=0;
-    LV_ORDER.forEach(function(k){by[k]={ok:0,n:0};});
-    qs.forEach(function(q,i){by[q.lv].n++;if(res[i]){by[q.lv].ok++;score++;}});
-    store.quiz[t.id]={score:score,total:qs.length,date:new Date().toISOString()};save();
-    var weak=LV_ORDER.filter(function(k){return by[k].ok<by[k].n;});
-    box.innerHTML='<div class="qcard sum"><p class="qtext">Acertaste '+score+' de '+qs.length+'. Así vas en cada nivel:</p>'+
-      LV_ORDER.map(function(k){var b=by[k];var v=b.ok===b.n?'Lo domino':(b.ok>0?'Voy en camino':'Necesito repasar');
-        return '<div class="row"><span><span class="tag lv-'+k+'">'+LV[k].n+'</span> '+b.ok+' de '+b.n+'</span><span class="vd">'+v+'</span>'+(b.ok<b.n?'<span class="tip">'+LV[k].tip+'</span>':'')+'</div>';}).join('')+
-      (weak.length?'':'<p>Dominas los cuatro niveles de este tema. Te puede servir explicarlo a un compañero o compañera en la feria.</p>')+
-      '<div class="row-btns"><button class="btn" id="q-again">Intentar de nuevo</button><button class="btn ghost" id="q-learn">Repasar «Aprende»</button></div></div>';
-    $('#q-again',box).onclick=function(){showStep(t,3,true);};
-    $('#q-learn',box).onclick=function(){showStep(t,0,true);};
-  }
-  show();
-}
-
-/* ---------- Componentes interactivos ---------- */
-function classify(el,cfg){
-  var items=shuffle(cfg.items),answered=0,correct=0;
-  el.innerHTML='<div class="cls">'+items.map(function(it,i){return '<div class="cls-item" data-i="'+i+'"><p>'+it.t+'</p><div class="chips">'+cfg.options.map(function(o,k){return '<button class="chip" data-k="'+k+'">'+o+'</button>';}).join('')+'</div><p class="fb" hidden></p></div>';}).join('')+
-    '</div><div class="cls-foot"><span class="cls-count" aria-live="polite">0 de '+items.length+' respondidas</span><button class="btn ghost cls-reset">Empezar de nuevo</button></div>';
-  $$('.cls-item',el).forEach(function(row){
-    var it=items[+row.dataset.i];
-    $$('.chip',row).forEach(function(b){b.onclick=function(){
-      if(row.dataset.done)return;row.dataset.done='1';
-      var k=+b.dataset.k,ok=k===it.a;answered++;if(ok)correct++;
-      $$('.chip',row).forEach(function(c){c.disabled=true;if(+c.dataset.k===it.a)c.classList.add('ok');else if(c===b)c.classList.add('bad');});
-      var fb=$('.fb',row);fb.hidden=false;
-      fb.innerHTML=(ok?'Correcto. ':'Es <b>'+cfg.options[it.a]+'</b>. ')+(it.x||cfg.why[it.a]);
-      $('.cls-count',el).textContent=answered+' de '+items.length+' respondidas, '+correct+' correctas'+(answered===items.length?'. '+cfg.done:'');
-    };});
-  });
-  $('.cls-reset',el).onclick=function(){classify(el,cfg);};
-}
-
-var WIDGETS={};
-
-WIDGETS.tempco2=function(el){
-  var Y0=1880,Y1=2024,W=600,H=160,pl=48,pr=14,pt=12,pb=26;
-  function X(yr){return pl+(yr-Y0)/(Y1-Y0)*(W-pl-pr);}
-  function chart(arr,min,max,ticks,fmtT,cls,label,zero){
-    function Yf(v){return pt+(max-v)/(max-min)*(H-pt-pb);}
-    var pts=CLIM.y.map(function(yr,i){return X(yr).toFixed(1)+','+Yf(arr[i]).toFixed(1);}).join(' ');
-    var grid=ticks.map(function(v){return '<line class="'+(zero&&v===0?'zero':'grid')+'" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Yf(v)+'" y2="'+Yf(v)+'"/><text class="ax" x="'+(pl-6)+'" y="'+(Yf(v)+4)+'" text-anchor="end">'+fmtT(v)+'</text>';}).join('');
-    var xt=[1880,1920,1960,2000,2024].map(function(yr){return '<text class="ax" x="'+X(yr)+'" y="'+(H-7)+'" text-anchor="middle">'+yr+'</text>';}).join('');
-    return {Yf:Yf,svg:'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+label+'">'+grid+xt+'<polyline class="ln-'+cls+'" fill="none" points="'+pts+'"/><line class="mk-line" x1="0" x2="0" y1="'+pt+'" y2="'+(H-pb)+'"/><circle class="mk mk-'+cls+'" r="7" cx="0" cy="0"/></svg>'};
-  }
-  var ct=chart(CLIM.t,-0.5,1.4,[-0.4,0,0.4,0.8,1.2],function(v){return (v>0?'+':'')+fmt(v,1);},'t','Gráfica de temperatura global de 1880 a 2024',true);
-  var cc=chart(CLIM.c,280,430,[280,320,360,400],function(v){return v;},'c','Gráfica de CO₂ en el aire de 1880 a 2024',false);
-  el.innerHTML='<div class="readout"><div><span>Año</span><b id="tc-y"></b></div><div><span>Temperatura</span><b id="tc-t" style="color:var(--heat)"></b></div><div><span>CO₂ en el aire</span><b id="tc-c" style="color:var(--water)"></b></div></div>'+
-    '<input type="range" id="tc-r" min="1880" max="2024" step="1" value="1960" aria-label="Año">'+
-    '<p class="event" id="tc-e" aria-live="polite"></p>'+
-    '<div class="chart"><h4>Temperatura del planeta: diferencia con el promedio de 1951 a 1980 (°C)</h4>'+ct.svg+'</div>'+
-    '<div class="chart"><h4>CO₂ en el aire (partes por millón, ppm)</h4>'+cc.svg+'</div>'+
-    '<p class="note">Valores aproximados y suavizados de NASA GISS y NOAA. La línea punteada marca el promedio de 1951 a 1980. Respecto a la época anterior a la industria, el calentamiento es unos 0.3 °C mayor que lo que muestra esta gráfica.</p>';
-  var svgs=$$('svg',el),r=$('#tc-r',el);
-  function upd(){
-    var yr=+r.value,tv=interp(CLIM.t,yr),cv=interp(CLIM.c,yr),x=X(yr);
-    [[svgs[0],ct.Yf(tv)],[svgs[1],cc.Yf(cv)]].forEach(function(p){var l=$('.mk-line',p[0]),c=$('.mk',p[0]);l.setAttribute('x1',x);l.setAttribute('x2',x);c.setAttribute('cx',x);c.setAttribute('cy',p[1]);});
-    $('#tc-y',el).textContent=yr;
-    $('#tc-t',el).textContent=(tv>=0?'+':'−')+fmt(Math.abs(tv),2)+' °C';
-    $('#tc-c',el).textContent=fmt(cv,0)+' ppm';
-    var ev=null;EVENTS.forEach(function(e){if(e[0]<=yr)ev=e;});
-    $('#tc-e',el).textContent=ev?ev[0]+': '+ev[1]:'';
-  }
-  r.addEventListener('input',upd);upd();
-};
-
-WIDGETS.tiempoclima=function(el){
-  classify(el,{options:['Tiempo','Clima'],why:['Describe las condiciones de un momento concreto.','Describe lo que pasa en promedio durante muchos años.'],done:'Recuerda: el tiempo es el momento; el clima, el promedio.',items:[
-    {t:'Mañana lloverá en Tlaquepaque por la tarde.',a:0},
-    {t:'En Jalisco la temporada de lluvias va de junio a septiembre.',a:1},
-    {t:'Hoy amaneció a 9 °C.',a:0},
-    {t:'El desierto de Sonora es cálido y seco casi todo el año.',a:1},
-    {t:'Ayer granizó durante 15 minutos.',a:0},
-    {t:'En los últimos 50 años los veranos en México se han vuelto más calurosos.',a:1,x:'Es una tendencia de muchos años: un cambio en el clima.'},
-    {t:'Esta semana entra un frente frío al norte del país.',a:0},
-    {t:'Cancún es cálido y húmedo la mayor parte del año.',a:1}
-  ]});
-};
-
-WIDGETS.gh=function(el){
-  var XS=[105,140,175,210,245,280],ORDER=[0,2,4,1,3,5];
-  el.innerHTML='<div class="gh-wrap"><svg class="gh" viewBox="0 0 360 250" role="img" aria-label="Simulación: la luz del Sol llega a la Tierra, la Tierra emite calor y los gases de efecto invernadero regresan parte de ese calor">'+
-    '<defs><marker id="mk-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0a800"/></marker>'+
-    '<marker id="mk-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0443a"/></marker></defs>'+
-    '<rect class="gh-sky" x="0" y="0" width="360" height="250"/>'+
-    '<rect id="gh-atm" class="gh-atm" x="0" y="72" width="360" height="42"/>'+
-    '<text class="gh-lbl" x="352" y="66" text-anchor="end">capa de gases de efecto invernadero</text>'+
-    '<circle cx="36" cy="32" r="20" fill="#f5c518"/>'+
-    '<g stroke="#e0a800" stroke-width="3" marker-end="url(#mk-y)"><line x1="52" y1="46" x2="96" y2="198"/><line x1="56" y1="42" x2="160" y2="198"/><line x1="58" y1="36" x2="228" y2="198"/></g>'+
-    '<g id="gh-ir"></g>'+
-    '<rect id="gh-ground" x="0" y="205" width="360" height="45"/>'+
-    '<text x="10" y="232" class="gh-lbl" style="fill:#fff;font-weight:700">superficie de la Tierra</text>'+
-    '<text x="10" y="246" class="gh-lbl" style="fill:#fff;font-size:10px">amarillo: luz del Sol · rojo: calor (infrarrojo)</text>'+
-    '</svg><div class="thermo" aria-hidden="true"><span>°C</span><div class="thermo-tube"><div class="thermo-fill" id="gh-fill"></div></div><div class="thermo-bulb"></div></div></div>'+
-    '<div class="readout"><div><span>Temperatura promedio de equilibrio</span><b id="gh-t"></b></div><div><span>Cambio respecto a antes de la industria</span><b id="gh-d"></b></div><div><span>CO₂</span><b id="gh-c"></b></div></div>'+
-    '<label class="ctl" for="gh-r">Concentración de CO₂ en el aire</label><input type="range" id="gh-r" min="280" max="1120" step="4" value="280">'+
-    '<div class="chips" style="margin-top:10px"><button class="chip" data-v="280">Antes de la industria (280)</button><button class="chip" data-v="424">2024 (424)</button><button class="chip" data-v="560">El doble (560)</button><button class="chip" data-v="1000">Extremo (1,000)</button></div>'+
-    '<label class="check"><input type="checkbox" id="gh-off"> Quitar todos los gases de efecto invernadero</label>'+
-    '<p class="msg" id="gh-m" aria-live="polite"></p>'+
-    '<p class="note">Modelo simplificado: solo toma en cuenta el CO₂ y supone que duplicarlo calienta el planeta 3 °C, el valor más probable según el IPCC. No incluye nubes, hielo, océanos ni otros gases. La temperatura que muestra es la que el planeta alcanzaría después de varias décadas.</p>';
-  var r=$('#gh-r',el),off=$('#gh-off',el);
-  function upd(){
-    var C=+r.value,no=off.checked;
-    var T=no?-18:13.9+3*Math.log2(C/280);
-    var dT=T-13.9;
-    var trapped=no?0:Math.min(5,2+Math.round(Math.log2(C/280)*1.5));
-    var g='';ORDER.forEach(function(idx,n){var x=XS[idx];
-      g+= n<trapped ? '<path class="ir" marker-end="url(#mk-r)" d="M'+x+' 203 L'+(x+8)+' 96 L'+(x+22)+' 198"/>' : '<path class="ir" marker-end="url(#mk-r)" d="M'+x+' 203 L'+(x+8)+' 8"/>';});
-    $('#gh-ir',el).innerHTML=g;
-    $('#gh-atm',el).setAttribute('fill-opacity',no?0.03:(0.12+0.38*clamp(Math.log2(C/280)/2,0,1)).toFixed(2));
-    var ground;if(T<0)ground='#9fb9c6';else{var f=clamp((T-13.9)/5,0,1);ground='rgb('+Math.round(74+f*(170-74))+','+Math.round(128+f*(98-128))+','+Math.round(68+f*(50-68))+')';}
-    $('#gh-ground',el).setAttribute('fill',ground);
-    $('#gh-fill',el).style.height=clamp((T+22)/44*100,3,100)+'%';
-    $('#gh-t',el).textContent=(T<0?'−':'')+fmt(Math.abs(T),1)+' °C';
-    $('#gh-d',el).textContent=no?'—':(dT>=0.05?'+':'')+fmt(dT,1)+' °C';
-    $('#gh-c',el).textContent=no?'Sin gases':fmt(C)+' ppm';
-    r.disabled=no;
-    $$('.chip',el).forEach(function(c){c.setAttribute('aria-pressed',String(!no&&+c.dataset.v===C));});
-    var m;
-    if(no)m='Sin gases de efecto invernadero casi todo el calor escapa al espacio. La Tierra sería un planeta congelado, con un promedio de unos −18 °C.';
-    else if(C<=300)m='Así era la atmósfera antes de la Revolución Industrial: el efecto invernadero natural mantiene al planeta templado y con agua líquida.';
-    else if(C<=460)m='Nivel cercano al actual. El planeta tarda décadas en alcanzar la temperatura de equilibrio: hoy vamos en unos +1.2 °C y la temperatura sigue subiendo.';
-    else if(C<=650)m='Con el doble de CO₂ que antes de la industria, el planeta se calentaría unos 3 °C a largo plazo. Eso rebasa con mucho la meta del Acuerdo de París.';
-    else m='Escenario extremo: el calentamiento sería de varios grados, con impactos graves para el agua, los alimentos, la salud y los ecosistemas.';
-    $('#gh-m',el).textContent=m;
-  }
-  r.addEventListener('input',upd);off.addEventListener('change',upd);
-  $$('.chip',el).forEach(function(c){c.onclick=function(){off.checked=false;r.value=c.dataset.v;upd();};});
-  upd();
-};
-
-WIDGETS.gases=function(el){
-  classify(el,{options:['CO₂','Metano','Óxido nitroso','Fluorados'],why:['Quemar combustibles fósiles o madera libera CO₂.','Se produce cuando la materia orgánica se descompone sin oxígeno.','Viene sobre todo de los fertilizantes.','Son gases refrigerantes.'],done:'Fíjate cuántas actividades producen CO₂: por eso es el gas que más contribuye.',items:[
-    {t:'🚗 Un auto que usa gasolina',a:0},
-    {t:'🗑️ Un basurero a cielo abierto con restos de comida',a:1,x:'La materia orgánica que se pudre sin oxígeno produce metano.'},
-    {t:'🐄 Vacas digiriendo pasto',a:1,x:'En el estómago de las vacas, los microorganismos producen metano.'},
-    {t:'🌾 Fertilizantes aplicados en un cultivo',a:2,x:'Los fertilizantes con nitrógeno liberan óxido nitroso.'},
-    {t:'🧊 Un refrigerador viejo que se desarma sin cuidado',a:3,x:'Su gas refrigerante escapa al aire.'},
-    {t:'🔥 Quemar un bosque para sembrar',a:0,x:'Los árboles guardan carbono; al quemarlos se libera como CO₂.'},
-    {t:'🏭 Una planta que genera electricidad con carbón',a:0},
-    {t:'🔧 Una fuga en una tubería de gas natural',a:1,x:'El gas natural es principalmente metano.'}
-  ]});
-};
-
-var SC=[
-  {n:'Emisiones muy bajas',t:1.4,d:'Las emisiones de CO₂ llegan a cero cerca de 2050 y después se retira CO₂ del aire.',heat:'cerca de 8',dr:'cerca de 2',rain:'cerca de 1.5',sea:'de 28 a 55 cm',coral:'se pierde entre 70 y 90 % de los arrecifes'},
-  {n:'Emisiones bajas',t:1.8,d:'Las emisiones de CO₂ llegan a cero hacia 2075.',heat:'cerca de 12',dr:'cerca de 2.2',rain:'cerca de 1.6',sea:'de 32 a 62 cm',coral:'se pierde más del 90 % de los arrecifes'},
-  {n:'Emisiones intermedias',t:2.7,d:'Las emisiones se mantienen parecidas a las de hoy hasta mediados de siglo y luego bajan lentamente.',heat:'cerca de 23',dr:'cerca de 3',rain:'cerca de 2',sea:'de 44 a 76 cm',coral:'casi desaparecen (más del 99 %)'},
-  {n:'Emisiones altas',t:3.6,d:'Las emisiones se duplican hacia 2100.',heat:'cerca de 34',dr:'cerca de 3.7',rain:'cerca de 2.5',sea:'de 55 a 90 cm',coral:'casi desaparecen (más del 99 %)'},
-  {n:'Emisiones muy altas',t:4.4,d:'Las emisiones se duplican hacia 2050 y siguen creciendo.',heat:'más de 39',dr:'más de 4',rain:'más de 2.7',sea:'de 63 a 101 cm',coral:'casi desaparecen (más del 99 %)'}
-];
-WIDGETS.sc=function(el){
-  var pos=function(v){return (v/5*100)+'%';};
-  el.innerHTML='<div class="chips" role="group" aria-label="Escenarios">'+SC.map(function(s,i){return '<button class="chip" data-i="'+i+'">'+s.n+'</button>';}).join('')+'</div>'+
-    '<div class="sc-big"><b id="sc-t"></b><span>de calentamiento hacia 2081–2100</span></div><p id="sc-d" style="margin:0"></p>'+
-    '<div class="scale" aria-hidden="true"><span class="tk" style="left:0%">0 °C</span><span class="tk" style="left:'+pos(1.2)+';top:-26px">hoy</span><span class="tk" style="left:'+pos(1.5)+'">1.5</span><span class="tk" style="left:'+pos(2)+'">2 °C</span><span class="tk" style="left:'+pos(3)+'">3</span><span class="tk" style="left:'+pos(4)+'">4</span><span class="tk" style="left:100%">5 °C</span><span class="pin" id="sc-pin"></span></div>'+
-    '<dl class="imp" id="sc-imp" aria-live="polite"></dl>'+
-    '<p class="note">Fuente: IPCC, Sexto Informe de Evaluación (2021). Calentamiento estimado respecto a 1850–1900. La frecuencia de los extremos se aproximó a partir de los niveles de calentamiento del informe; el nivel del mar es el rango probable respecto a 1995–2014.</p>';
-  function sel(i){
-    var s=SC[i];
-    $$('.chip',el).forEach(function(c){c.setAttribute('aria-pressed',String(+c.dataset.i===i));});
-    $('#sc-t',el).textContent='+'+fmt(s.t,1)+' °C';
-    $('#sc-d',el).textContent=s.d;
-    $('#sc-pin',el).style.left=pos(s.t);
-    var rows=[['🔥','Calor extremo','Un calor que antes pasaba 1 vez cada 50 años ocurriría <b>'+s.heat+' veces</b> en 50 años.'],
-      ['🏜️','Sequías','Una sequía que antes pasaba 1 vez cada 10 años ocurriría <b>'+s.dr+' veces</b> en 10 años en las regiones que se secan.'],
-      ['🌧️','Lluvias intensas','Una lluvia extrema que antes pasaba 1 vez cada 10 años ocurriría <b>'+s.rain+' veces</b> en 10 años.'],
-      ['🌊','Nivel del mar en 2100','Subiría <b>'+s.sea+'</b>.'],
-      ['🪸','Arrecifes de coral','Con este calentamiento <b>'+s.coral+'</b>.']];
-    $('#sc-imp',el).innerHTML=rows.map(function(r){return '<div><span class="ic" aria-hidden="true">'+r[0]+'</span><dt>'+r[1]+'</dt><dd>'+r[2]+'</dd></div>';}).join('');
-  }
-  $$('.chip',el).forEach(function(c){c.onclick=function(){sel(+c.dataset.i);};});
-  sel(2);
-};
-
-WIDGETS.cadena=function(el){
-  var STEPS=['Quemamos más combustibles fósiles','Aumenta el CO₂ en la atmósfera','Se atrapa más calor cerca de la superficie','Sube la temperatura promedio','Se evapora más agua de suelos, ríos y presas','Las sequías son más largas e intensas','Hay menos agua para las ciudades y el campo'];
-  var pool=shuffle(STEPS.map(function(s,i){return i;})),seq=[];
-  el.innerHTML='<div class="seqbox"><div><h4>Tarjetas</h4><div class="seqcol" id="cd-pool"></div></div><div><h4>Tu cadena (toca una tarjeta para regresarla)</h4><div class="seqcol ans" id="cd-seq"></div></div></div>'+
-    '<div class="row-btns"><button class="btn" id="cd-chk" disabled>Comprobar</button><button class="btn ghost" id="cd-rst">Empezar de nuevo</button></div><p class="msg" id="cd-m" hidden aria-live="polite"></p>';
-  var checked=false;
-  function draw(){
-    $('#cd-pool',el).innerHTML=pool.map(function(i){return '<button class="card-b" data-i="'+i+'">'+STEPS[i]+'</button>';}).join('')||'<span class="note" style="margin:0">Ya usaste todas las tarjetas.</span>';
-    $('#cd-seq',el).innerHTML=seq.map(function(i,p){return '<button class="card-b'+(checked?(i===p?' ok':' bad'):'')+'" data-i="'+i+'">'+STEPS[i]+'</button>';}).join('');
-    $$('#cd-pool .card-b',el).forEach(function(b){b.onclick=function(){var i=+b.dataset.i;pool.splice(pool.indexOf(i),1);seq.push(i);checked=false;$('#cd-m',el).hidden=true;draw();};});
-    $$('#cd-seq .card-b',el).forEach(function(b){b.onclick=function(){var i=+b.dataset.i;seq.splice(seq.indexOf(i),1);pool.push(i);checked=false;$('#cd-m',el).hidden=true;draw();};});
-    $('#cd-chk',el).disabled=seq.length!==STEPS.length;
-  }
-  $('#cd-chk',el).onclick=function(){
-    checked=true;var good=seq.filter(function(i,p){return i===p;}).length;
-    var m=$('#cd-m',el);m.hidden=false;
-    m.textContent=good===STEPS.length?'¡Cadena completa! Así se conecta el cambio climático con el problema del agua. Cada eslabón es un lugar donde se puede actuar.':'Tienes '+good+' de '+STEPS.length+' tarjetas en su lugar (en verde). Regresa las rojas y vuelve a intentarlo: pregúntate qué causa a qué.';
-    draw();
-  };
-  $('#cd-rst',el).onclick=function(){WIDGETS.cadena(el);};
-  draw();
-};
-
-WIDGETS.garrafon=function(el){
-  var CAPS=[
-    'Imagina que toda el agua de la Tierra, la de mares, ríos, hielo y subsuelo, cabe en un garrafón de 20 litros.',
-    'De esos 20 litros, 19.5 son agua salada de mares y océanos. Solo medio litro, el 2.5 %, es agua dulce.',
-    'De ese medio litro de agua dulce, unos 345 mL están congelados en glaciares y polos, y unos 150 mL están bajo tierra, en los acuíferos.',
-    'Solo unos 6 mL están en ríos, lagos, el suelo y el aire: poco más de una cucharadita. De ahí y de los acuíferos sale el agua que usamos todos los seres humanos.'
-  ];
-  var BOT='<rect x="80" y="12" width="40" height="22" rx="5" class="g-out"/><rect x="30" y="34" width="140" height="186" rx="28" class="g-out"/>';
-  var CLIP='<defs><clipPath id="gclip"><rect x="30" y="34" width="140" height="186" rx="28"/></clipPath><clipPath id="vclip"><path d="M50 40 L150 40 L140 215 L60 215 Z"/></clipPath></defs>';
-  var ART=[
-    CLIP+'<rect x="30" y="44" width="140" height="176" fill="#2b7bb9" clip-path="url(#gclip)"/>'+BOT+'<text class="g-lbl" x="190" y="120">20 L</text><text class="g-sub" x="190" y="138">toda el agua</text><text class="g-sub" x="190" y="154">del planeta</text>',
-    CLIP+'<rect x="30" y="50" width="140" height="170" fill="#4d7489" clip-path="url(#gclip)"/><rect x="30" y="44" width="140" height="6" fill="#5fd4f5" clip-path="url(#gclip)"/>'+BOT+'<line class="g-lead" x1="168" y1="47" x2="188" y2="47"/><text class="g-lbl" x="192" y="44">0.5 L dulce</text><text class="g-sub" x="192" y="60">2.5 %</text><text class="g-lbl" x="190" y="140">19.5 L salada</text><text class="g-sub" x="190" y="156">97.5 %</text>',
-    CLIP+'<g clip-path="url(#vclip)"><rect x="40" y="163" width="120" height="60" fill="#8a6d4b"/><rect x="40" y="44" width="120" height="119" fill="#cfeaf6"/><rect x="40" y="40" width="120" height="4" fill="#1e88e5"/></g><path d="M50 40 L150 40 L140 215 L60 215 Z" class="g-out"/>'+
-      '<line class="g-lead" x1="150" y1="100" x2="186" y2="100"/><text class="g-lbl" x="190" y="96">≈ 345 mL</text><text class="g-sub" x="190" y="112">hielo de glaciares y polos</text>'+
-      '<line class="g-lead" x1="142" y1="190" x2="186" y2="190"/><text class="g-lbl" x="190" y="186">≈ 150 mL</text><text class="g-sub" x="190" y="202">bajo tierra (acuíferos)</text>'+
-      '<line class="g-lead" x1="150" y1="42" x2="186" y2="30"/><text class="g-lbl" x="190" y="28">≈ 6 mL</text><text class="g-sub" x="190" y="44">ríos, lagos, suelo y aire</text>'+
-      '<text class="g-sub" x="100" y="232" text-anchor="middle">medio litro de agua dulce</text>',
-    '<ellipse cx="85" cy="120" rx="52" ry="30" class="g-out"/><ellipse cx="85" cy="122" rx="38" ry="18" fill="#1e88e5"/><line x1="137" y1="120" x2="178" y2="120" stroke="currentColor" style="stroke:var(--ink)" stroke-width="10" stroke-linecap="round"/>'+
-      '<text class="g-lbl" x="192" y="112">≈ 6 mL</text><text class="g-sub" x="192" y="128">una cucharadita</text><text class="g-sub" x="192" y="144">de 20 litros</text>'
-  ];
-  var i=0;
-  el.innerHTML='<svg class="gar-svg" viewBox="0 0 360 236" role="img" aria-label="Ilustración de la distribución del agua del planeta"></svg><div class="dots" aria-hidden="true">'+CAPS.map(function(){return '<i></i>';}).join('')+'</div><p class="gar-cap" aria-live="polite"></p>'+
-    '<div class="row-btns"><button class="btn ghost" id="ga-p">Anterior</button><button class="btn" id="ga-n">Siguiente</button></div>';
-  function draw(){
-    $('svg',el).innerHTML=ART[i];$('.gar-cap',el).textContent=CAPS[i];
-    $$('.dots i',el).forEach(function(d,k){d.className=k===i?'on':'';});
-    $('#ga-p',el).disabled=i===0;$('#ga-n',el).textContent=i===CAPS.length-1?'Volver a empezar':'Siguiente';
-  }
-  $('#ga-p',el).onclick=function(){if(i>0){i--;draw();}};
-  $('#ga-n',el).onclick=function(){i=i<CAPS.length-1?i+1:0;draw();};
-  draw();
-};
-
-var HI={cafe:['☕','1 taza de café',140],leche:['🥛','1 vaso de leche',255],hamb:['🍔','1 hamburguesa de res',2400],cami:['👕','1 camiseta de algodón',2500],jeans:['👖','1 pantalón de mezclilla',8000],choc:['🍫','1 barra de chocolate de 100 g',1700],manz:['🍎','1 manzana',125],papel:['📄','1 hoja de papel',10],huevo:['🥚','1 huevo',200],jito:['🍅','1 jitomate',15],maiz:['🌽','1 kg de maíz',1200]};
-var PAIRS=[
-  ['cami','hamb','Casi empate. El algodón necesita mucho riego, y en la hamburguesa casi toda el agua se usó para cultivar el alimento de la vaca.'],
-  ['cafe','leche','El vaso de leche necesita más: incluye el agua para alimentar y cuidar a la vaca. El café necesita agua para cultivar y procesar los granos.'],
-  ['huevo','jito','El huevo usa unas 13 veces más agua que el jitomate, sobre todo por el alimento de las gallinas.'],
-  ['jeans','choc','La mezclilla es de las prendas con más agua escondida: cultivo de algodón, teñido y lavado.'],
-  ['papel','manz','La manzana necesita más, pero una hoja también usa unos 10 L. Un cuaderno de 100 hojas, ¡unos 1,000 L!'],
-  ['maiz','hamb','Una hamburguesa usa el doble de agua que un kilo de maíz, aunque el maíz alimenta a muchas más personas.']
-];
-WIDGETS.huella=function(el){
-  var i=0;
-  function round(){
-    var p=PAIRS[i],a=HI[p[0]],b=HI[p[1]],mx=Math.max(a[2],b[2]);
-    el.innerHTML='<p style="margin:0 0 10px"><b>Comparación '+(i+1)+' de '+PAIRS.length+'.</b> ¿Cuál necesitó más agua para producirse?</p><div class="pair">'+
-      [p[0],p[1]].map(function(k){var it=HI[k];return '<button class="pick" data-k="'+k+'"><span class="em" aria-hidden="true">'+it[0]+'</span><span>'+it[1]+'</span><span class="lt"></span><span class="wbar"></span></button>';}).join('')+
-      '</div><p class="msg" hidden aria-live="polite"></p><div class="row-btns" hidden><button class="btn" id="hu-n">'+(i<PAIRS.length-1?'Siguiente comparación':'Ver todos los productos')+'</button></div>';
-    $$('.pick',el).forEach(function(btn){btn.onclick=function(){
-      var k=btn.dataset.k,win=HI[p[0]][2]>=HI[p[1]][2]?p[0]:p[1];
-      $$('.pick',el).forEach(function(x){x.disabled=true;var it=HI[x.dataset.k];$('.lt',x).textContent='≈ '+fmt(it[2])+' L';setTimeout(function(){$('.wbar',x).style.width=(it[2]/mx*100)+'%';},30);if(x===btn)x.classList.add('chosen');});
-      var m=$('.msg',el);m.hidden=false;m.textContent=(k===win?'¡Bien pensado! ':'Sorprendente, ¿verdad? ')+p[2];
-      var rb=$('.row-btns',el);rb.hidden=false;$('#hu-n',el).onclick=function(){i++;if(i<PAIRS.length)round();else final();};
-    };});
-  }
-  function final(){
-    var ks=Object.keys(HI).sort(function(x,y){return HI[y][2]-HI[x][2];}),mx=HI[ks[0]][2];
-    el.innerHTML='<p style="margin:0"><b>Agua virtual de cada producto</b>, de mayor a menor:</p><div class="hlist">'+ks.map(function(k){var it=HI[k];return '<div><span aria-hidden="true">'+it[0]+'</span><span>'+it[1]+'</span><b>≈ '+fmt(it[2])+' L</b><span class="bar" style="width:'+(it[2]/mx*100)+'%"></span></div>';}).join('')+'</div>'+
-      '<p class="note">Promedios mundiales aproximados de la Water Footprint Network. El agua real depende de dónde y cómo se produce cada cosa.</p><div class="row-btns"><button class="btn ghost" id="hu-r">Jugar otra vez</button></div>';
-    $('#hu-r',el).onclick=function(){i=0;round();};
-  }
-  round();
-};
-
-WIDGETS.consumo=function(el){
-  el.innerHTML='<div class="form"><div class="two"><label>Tipo de regadera<select id="c-rt"><option value="12">Común (unos 12 L por minuto)</option><option value="6">Ahorradora (unos 6 L por minuto)</option></select></label>'+
-    '<label>Minutos en la regadera: <output id="c-mo"></output><input type="range" id="c-m" min="1" max="30" value="10"></label></div>'+
-    '<div class="two"><label>Tipo de inodoro<select id="c-it"><option value="16">Antiguo (unos 16 L por descarga)</option><option value="6">Ahorrador (unos 6 L por descarga)</option></select></label>'+
-    '<label>Descargas al día: <output id="c-do"></output><input type="range" id="c-d" min="0" max="10" value="4"></label></div>'+
-    '<div class="two"><label>Al cepillarme los dientes<select id="c-ct"><option value="12">Dejo la llave abierta (unos 12 L)</option><option value="0.5">Uso un vaso (medio litro)</option></select></label>'+
-    '<label>Veces al día: <output id="c-vo"></output><input type="range" id="c-v" min="0" max="4" value="2"></label></div>'+
-    '<label class="check"><input type="checkbox" id="c-f"> En mi casa hay una llave que gotea (unos 30 L al día)</label></div>'+
-    '<div class="result" aria-live="polite"><p style="margin:0">Uso en el baño al día</p><div class="big" id="c-tot"></div><div class="meter"><i id="c-bar"></i></div>'+
-    '<p id="c-cmp"></p><p id="c-eco"></p></div>'+
-    '<p class="note">Solo cuenta tu uso personal en el baño. En casa también se usa agua para cocinar, lavar ropa y limpiar. La ONU considera que entre 50 y 100 L por persona al día cubren las necesidades básicas.</p>';
-  function v(id){return +$(id,el).value;}
-  function upd(){
-    var m=v('#c-m'),d=v('#c-d'),c=v('#c-v'),f=$('#c-f',el).checked;
-    $('#c-mo',el).textContent=m;$('#c-do',el).textContent=d;$('#c-vo',el).textContent=c;
-    var tot=v('#c-rt')*m+v('#c-it')*d+v('#c-ct')*c+(f?30:0);
-    var eco=6*Math.min(m,5)+6*d+0.5*c;
-    $('#c-tot',el).textContent=fmt(tot)+' L';
-    $('#c-bar',el).style.width=clamp(tot/250*100,1,100)+'%';
-    $('#c-cmp',el).textContent='En una semana: '+fmt(tot*7)+' L. En un año: '+fmt(tot*365)+' L, como '+fmt(tot*365/20)+' garrafones de 20 L.';
-    var sv=(tot-eco)*365;
-    $('#c-eco',el).innerHTML=sv>0?'Con hábitos ahorradores (regadera ahorradora 5 minutos, inodoro ahorrador, vaso al cepillarte y sin fugas) usarías <b>'+fmt(eco)+' L</b> al día y ahorrarías <b>'+fmt(sv)+' L al año</b>.':'¡Ya usas hábitos ahorradores! Compártelos con tu familia.';
-  }
-  $$('input,select',el).forEach(function(x){x.addEventListener('input',upd);x.addEventListener('change',upd);});
-  upd();
-};
-
-WIDGETS.lluvia=function(el){
-  el.innerHTML='<div class="form"><div class="two"><label>Área del techo (m²)<input type="number" id="l-a" min="1" max="10000" value="150" inputmode="numeric"></label>'+
-    '<label>Lluvia al año (mm)<input type="number" id="l-mm" min="1" max="5000" value="900" inputmode="numeric"></label></div>'+
-    '<label>Material del techo<select id="l-c"><option value="0.8">Losa de concreto (0.8)</option><option value="0.9">Lámina (0.9)</option><option value="0.75">Teja (0.75)</option></select></label></div>'+
-    '<div class="result" aria-live="polite"><p class="formula" id="l-f"></p><div class="big" id="l-tot"></div><p id="l-eq"></p></div>'+
-    '<p class="note">En la zona metropolitana de Guadalajara llueven en promedio entre 850 y 1,000 mm al año, casi todo de junio a septiembre. Para conocer el área de un techo rectangular, multiplica el largo por el ancho en metros; un salón típico mide unos 8 × 6 m.</p>';
-  function upd(){
-    var a=Math.max(0,+$('#l-a',el).value||0),mm=Math.max(0,+$('#l-mm',el).value||0),c=+$('#l-c',el).value;
-    var L=a*mm*c;
-    $('#l-f',el).textContent=fmt(a)+' m² × '+fmt(mm)+' mm × '+c+' = '+fmt(L)+' L';
-    $('#l-tot',el).textContent=fmt(L/1000,1)+' m³ de agua al año';
-    $('#l-eq',el).textContent='Equivale a '+fmt(L/20)+' garrafones de 20 L o a '+fmt(L/1100,1)+' tinacos de 1,100 L.';
-  }
-  $$('input,select',el).forEach(function(x){x.addEventListener('input',upd);x.addEventListener('change',upd);});
-  upd();
-};
-
-WIDGETS.separa=function(el){
-  classify(el,{options:['🟢 Orgánico','🔵 Reciclable','⚫ No reciclable','🔴 Especial'],why:['Se puede convertir en composta.','Limpio y separado se puede transformar en un producto nuevo.','No se puede aprovechar y termina en el relleno sanitario.','Necesita manejo especial en un centro de acopio.'],done:'Separar bien es el primer paso para que los residuos se aprovechen.',items:[
-    {t:'🍊 Cáscara de naranja',a:0},
-    {t:'🧴 Botella de PET vacía',a:1},
-    {t:'🥫 Lata de aluminio',a:1,x:'El aluminio se puede reciclar una y otra vez.'},
-    {t:'🤧 Pañuelo desechable usado',a:2,x:'Es un residuo sanitario.'},
-    {t:'🥔 Envoltura metalizada de papitas',a:2,x:'Tiene capas de plástico y aluminio pegadas; casi nunca se recicla.'},
-    {t:'🥪 Restos de torta',a:0},
-    {t:'📄 Hoja de cuaderno limpia',a:1},
-    {t:'🔋 Pila',a:3,x:'Contiene metales que contaminan el suelo y el agua; va a un centro de acopio.'},
-    {t:'🍽️ Plato de unicel con salsa',a:2,x:'El unicel sucio prácticamente no se recicla.'},
-    {t:'🧃 Envase de jugo de cartón, enjuagado y aplastado',a:1,x:'Los envases de cartón multicapa se reciclan en centros de acopio.'},
-    {t:'🥤 Popote de plástico',a:2,x:'Es pequeño y ligero; casi nunca se recicla. Mejor rechazarlo.'},
-    {t:'🥚 Cascarón de huevo',a:0},
-    {t:'📱 Celular descompuesto',a:3,x:'Los aparatos electrónicos tienen metales valiosos y tóxicos.'}
-  ]});
-};
-
-WIDGETS.residuos=function(el){
-  el.innerHTML='<div class="form"><div class="two"><label>Alumnos en mi grupo: <output id="r-ao"></output><input type="range" id="r-a" min="10" max="50" value="35"></label>'+
-    '<label>Grupos en la escuela: <output id="r-go"></output><input type="range" id="r-g" min="1" max="30" value="18"></label></div>'+
-    '<div class="two"><label>Botellas de PET por alumno a la semana: <output id="r-bo"></output><input type="range" id="r-b" min="0" max="10" value="3"></label>'+
-    '<label>Envolturas por alumno al día: <output id="r-eo"></output><input type="range" id="r-e" min="0" max="6" value="2"></label></div></div>'+
-    '<div class="result" aria-live="polite"><p style="margin:0">En un ciclo escolar (38 semanas), mi grupo junta</p><div class="big" id="r-tb"></div><p id="r-te"></p><p id="r-sc"></p><p id="r-av"></p></div>'+
-    '<p class="note">Una botella de 600 mL pesa unos 20 g. Las envolturas metalizadas casi nunca se reciclan: todas terminan en el basurero.</p>';
-  function v(id){return +$(id,el).value;}
-  function upd(){
-    var a=v('#r-a'),g=v('#r-g'),b=v('#r-b'),e=v('#r-e');
-    $('#r-ao',el).textContent=a;$('#r-go',el).textContent=g;$('#r-bo',el).textContent=b;$('#r-eo',el).textContent=e;
-    var bot=a*b*38,env=a*e*5*38;
-    $('#r-tb',el).textContent=fmt(bot)+' botellas';
-    $('#r-te',el).textContent='y '+fmt(env)+' envolturas. Solo de botellas son unos '+fmt(bot*0.02,1)+' kg de plástico.';
-    $('#r-sc',el).innerHTML='Toda la escuela: <b>'+fmt(bot*g)+' botellas</b> y <b>'+fmt(env*g)+' envolturas</b> en un ciclo escolar.';
-    $('#r-av',el).textContent=bot>0?'Si todo el grupo usara termo, evitaría '+fmt(bot)+' botellas al año.':'¡Tu grupo no genera botellas de PET!';
-  }
-  $$('input',el).forEach(function(x){x.addEventListener('input',upd);});
-  upd();
-};
-
-/* ---------- Ruteo ---------- */
+var filter='all';
 var app=$('#app');
-function route(){
-  var id=(location.hash||'').replace('#','');
-  var t=null;TOPICS.forEach(function(x){if(x.id===id)t=x;});
-  if(t)renderTopic(t);else renderHome();
-  updateNav(t?t.id:null);
-  window.scrollTo(0,0);
+
+function visibleTasks(ph){return ph.tasks.filter(function(t){return t.rep===undefined||t.rep===st.rep;});}
+function phaseStats(ph){var v=visibleTasks(ph),d=v.filter(function(t){return st.done[t.id];}).length;return {d:d,n:v.length,pct:v.length?Math.round(d/v.length*100):0};}
+function allStats(){var d=0,n=0;PHASES.forEach(function(ph){var s=phaseStats(ph);d+=s.d;n+=s.n;});return {d:d,n:n,pct:Math.round(d/n*100)};}
+function nextTask(){for(var i=0;i<PHASES.length;i++){var v=visibleTasks(PHASES[i]);for(var j=0;j<v.length;j++){if(!st.done[v[j].id])return {ph:i,t:v[j]};}}return null;}
+function temaOf(){var t=null;TEMAS.forEach(function(x){if(st.team&&x.id===st.team.tema)t=x;});return t;}
+function expectedPhase(){var now=new Date(),e=-1;PHASES.forEach(function(ph,i){if(now>=ph.start)e=i;});return e;}
+
+/* ---------- Configuración del equipo ---------- */
+function renderSetup(){
+  $('#teamchip').hidden=true;
+  var t=st.team||{};
+  app.innerHTML='<div class="setup"><h1>¿Dónde va nuestro proyecto?</h1>'+
+   '<p>Esta ruta muestra las cinco fases del proyecto para la feria de ciencias, lo que ya tiene tu equipo y lo que le falta. El avance se guarda en este dispositivo: úsenla siempre en el mismo celular o computadora.</p>'+
+   '<div class="field"><span>Grupo</span><div class="chips" id="s-g">'+GRUPOS.map(function(g){return '<button class="chip" data-v="'+g+'" aria-pressed="'+(t.grupo===g)+'">1° '+g+'</button>';}).join('')+'</div></div>'+
+   '<div class="field"><span>Tema del grupo</span><div class="chips" id="s-t">'+TEMAS.map(function(x){return '<button class="chip" data-v="'+x.id+'" aria-pressed="'+(t.tema===x.id)+'">'+x.n+'</button>';}).join('')+'</div></div>'+
+   '<label class="field"><span>Nombre del equipo</span><input id="s-n" maxlength="40" placeholder="Por ejemplo: Los Guardianes del Agua" value="'+esc(t.nombre||'')+'"></label>'+
+   '<p class="err" id="s-e" aria-live="polite"></p>'+
+   '<button class="btn" id="s-go">'+(st.team?'Guardar cambios':'Ver nuestra ruta')+'</button>'+
+   (st.team?' <button class="btn ghost" id="s-cancel">Cancelar</button>':'')+'</div>';
+  ['#s-g','#s-t'].forEach(function(id){$$(id+' .chip').forEach(function(c){c.onclick=function(){$$(id+' .chip').forEach(function(x){x.setAttribute('aria-pressed',String(x===c));});};});});
+  $('#s-go').onclick=function(){
+    var g=$('#s-g [aria-pressed="true"]'),tm=$('#s-t [aria-pressed="true"]'),n=$('#s-n').value.trim();
+    if(!g||!tm||!n){$('#s-e').textContent='Elige el grupo y el tema, y escribe el nombre del equipo.';return;}
+    st.team={grupo:g.dataset.v,tema:tm.dataset.v,nombre:n};save();renderMain();
+  };
+  if($('#s-cancel'))$('#s-cancel').onclick=renderMain;
 }
-buildTop();
-window.addEventListener('hashchange',route);
-route();
+
+/* ---------- Vista principal ---------- */
+function renderMain(){
+  var tema=temaOf(),all=allStats(),nx=nextTask(),ep=expectedPhase();
+  var chip=$('#teamchip');chip.hidden=false;chip.textContent=st.team.nombre+' · 1° '+st.team.grupo;chip.onclick=renderSetup;
+  var days=Math.ceil((FERIA-new Date())/86400000);
+  var R=44,C=2*Math.PI*R;
+  var curPh=nx?nx.ph:PHASES.length;
+  var cal;
+  if(!nx)cal='<div class="cal ok">¡Completaron toda la ruta! Excelente trabajo de equipo.</div>';
+  else if(ep<0)cal='<div class="cal info">El proyecto empieza el 30 de noviembre. Pueden ir revisando la guía de su tema.</div>';
+  else if(curPh<ep)cal='<div class="cal warn">Según el calendario ya deberían estar en la fase '+(ep+1)+', '+PHASES[ep].n.toLowerCase()+'. Revisen sus pendientes de la fase '+(curPh+1)+' con su coordinador.</div>';
+  else cal='<div class="cal ok">Van al día con el calendario del proyecto.</div>';
+
+  var html='<section class="summary"><div class="ring" role="img" aria-label="Avance total: '+all.pct+' por ciento"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="'+R+'" fill="none" stroke="var(--surface-2)" stroke-width="12"/><circle cx="52" cy="52" r="'+R+'" fill="none" stroke="var(--ok)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-all.pct/100))+'"/></svg><b>'+all.pct+'%</b></div>'+
+   '<div class="sum-txt"><h1>'+esc(st.team.nombre)+'</h1><p>1° '+st.team.grupo+', '+(tema?tema.n:'')+'</p><p>'+all.d+' de '+all.n+' pasos completados'+(days>0?' · faltan '+days+' días para la feria':'')+'</p></div>'+
+   (nx?'<div class="next"><small>Su siguiente paso</small><strong>'+nx.t.t+'</strong><span class="role">Fase '+(nx.ph+1)+', '+PHASES[nx.ph].n+'. Responsable: '+nx.t.r+'.</span></div>':'')+cal+'</section>';
+
+  /* Mapa general tipo flujograma */
+  var W=640,H=120,x0=50,step=(W-100)/5;
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Mapa de las cinco fases del proyecto">';
+  svg+='<line x1="'+x0+'" y1="44" x2="'+(x0+step*5)+'" y2="44" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/>';
+  PHASES.forEach(function(ph,i){
+    var x=x0+step*i,s=phaseStats(ph),col='var('+ph.c+')';
+    svg+='<line x1="'+x+'" y1="44" x2="'+(x+step*(s.pct/100))+'" y2="44" stroke="'+col+'" stroke-width="8" stroke-linecap="round"/>';
+  });
+  PHASES.forEach(function(ph,i){
+    var x=x0+step*i,s=phaseStats(ph),col='var('+ph.c+')',done=s.pct===100;
+    svg+='<a href="#fase'+(i+1)+'" aria-label="Fase '+(i+1)+': '+ph.n+', '+s.pct+' por ciento"><circle cx="'+x+'" cy="44" r="17" fill="'+(done?col:'var(--surface)')+'" stroke="'+col+'" stroke-width="5"/>'+
+      '<text x="'+x+'" y="49" text-anchor="middle" class="pct" fill="'+(done?'var(--on)':col)+'">'+(done?'✓':(i+1))+'</text>'+
+      '<text x="'+x+'" y="82" text-anchor="middle" class="lbl">Fase '+(i+1)+'</text><text x="'+x+'" y="98" text-anchor="middle" class="sub">'+s.pct+'%</text></a>';
+  });
+  var fx=x0+step*5;
+  svg+='<a href="#feria" aria-label="Feria"><rect x="'+(fx-15)+'" y="29" width="30" height="30" rx="6" fill="var(--f4)"/><text x="'+fx+'" y="50" text-anchor="middle" font-size="16">🏁</text><text x="'+fx+'" y="82" text-anchor="middle" class="lbl">Feria</text><text x="'+fx+'" y="98" text-anchor="middle" class="sub">22 ene</text></a>';
+  if(nx){var mx=x0+step*nx.ph;svg+='<text x="'+mx+'" y="18" text-anchor="middle" class="lbl">Aquí van</text>';}
+  svg+='</svg>';
+  html+='<div class="map">'+svg+'</div>';
+
+  html+='<div class="filters"><h2>La ruta, paso a paso</h2><div class="chips" role="group" aria-label="Mostrar">'+
+   [['all','Todo'],['todo','Lo que falta'],['done','Lo que tenemos']].map(function(f){return '<button class="chip" data-f="'+f[0]+'" aria-pressed="'+(filter===f[0])+'">'+f[1]+'</button>';}).join('')+'</div></div>';
+
+  PHASES.forEach(function(ph,i){
+    var s=phaseStats(ph),vt=visibleTasks(ph);
+    html+='<section class="phase" id="fase'+(i+1)+'" style="--c:var('+ph.c+')"><div class="ph-head"><div class="ph-num'+(s.pct===100?' done':'')+'" aria-hidden="true">'+(s.pct===100?'✓':(i+1))+'</div><h3>Fase '+(i+1)+'. '+ph.n+'</h3><span class="ph-pct">'+s.d+'/'+s.n+'</span><span class="ph-meta">'+ph.m+' · '+ph.d+'</span></div>'+
+      '<p class="ph-desc">'+ph.desc+'</p>';
+    if(i===3)html+='<div class="rep"><span>¿Su equipo fue elegido representante del grupo?</span><button class="chip" data-rep="1" aria-pressed="'+st.rep+'">Sí</button><button class="chip" data-rep="0" aria-pressed="'+(!st.rep)+'">No</button></div>';
+    var shown=0;
+    html+='<ol class="stations">'+vt.map(function(t){
+      var d=!!st.done[t.id],hide=(filter==='todo'&&d)||(filter==='done'&&!d);if(!hide)shown++;
+      var now=nx&&nx.t.id===t.id;
+      var link=t.g&&GUIDE_URL?'<div class="st-links"><a href="'+GUIDE_URL+'#'+st.team.tema+'" target="_blank" rel="noopener">Abrir la guía de nuestro tema</a></div>':'';
+      return '<li class="st'+(d?' done':'')+(hide?' hide':'')+(now?' now':'')+'"><button class="st-btn" data-t="'+t.id+'" role="checkbox" aria-checked="'+d+'"><span class="dot" aria-hidden="true">'+(d?'✓':'')+'</span><span class="st-body"><span class="t">'+t.t+'</span><span class="role">Responsable: <b>'+t.r+'</b>'+(now?' · siguiente paso':'')+'</span></span></button>'+link+'</li>';
+    }).join('')+'</ol>';
+    if(!shown)html+='<p class="empty">'+(filter==='todo'?'No les falta nada en esta fase.':'Todavía no completan pasos de esta fase.')+'</p>';
+    html+='</section>';
+    if(i===3)html+='<div class="feria" id="feria"><span style="font-size:1.8rem" aria-hidden="true">🏁</span><div><b>Feria de ciencias: viernes 22 de enero</b><br><span class="role">«De los datos a la acción»</span></div></div>';
+  });
+
+  html+='<div class="tools"><button class="btn" id="t-copy">Copiar resumen para el profesor</button><button class="btn ghost" id="t-edit">Cambiar datos del equipo</button><button class="btn ghost" id="t-reset">Borrar avance</button></div><p class="status" id="t-st" aria-live="polite"></p>'+
+    '<p class="foot">Toca un paso para marcarlo como hecho o desmarcarlo. Las fechas son tentativas y pueden cambiar según el calendario escolar.</p>';
+  app.innerHTML=html;
+
+  $$('.st-btn').forEach(function(b){b.onclick=function(){var id=b.dataset.t;if(st.done[id])delete st.done[id];else st.done[id]=true;save();var y=window.scrollY;renderMain();window.scrollTo(0,y);var nb=$('[data-t="'+id+'"]');if(nb)nb.focus({preventScroll:true});};});
+  $$('[data-f]').forEach(function(b){b.onclick=function(){filter=b.dataset.f;var y=window.scrollY;renderMain();window.scrollTo(0,y);};});
+  $$('[data-rep]').forEach(function(b){b.onclick=function(){st.rep=b.dataset.rep==='1';save();var y=window.scrollY;renderMain();window.scrollTo(0,y);};});
+  $('#t-edit').onclick=renderSetup;
+  $('#t-reset').onclick=function(){if(confirm('¿Borrar todo el avance marcado en este dispositivo? Los datos del equipo se conservan.')){st.done={};st.rep=false;save();renderMain();}};
+  $('#t-copy').onclick=function(){
+    var txt='Equipo: '+st.team.nombre+' (1° '+st.team.grupo+')\nTema: '+(tema?tema.n:'')+'\nAvance total: '+all.pct+'% ('+all.d+' de '+all.n+' pasos)\n';
+    PHASES.forEach(function(ph,i){var s=phaseStats(ph);txt+='\nFase '+(i+1)+'. '+ph.n+': '+s.d+'/'+s.n+'\n';visibleTasks(ph).forEach(function(t){txt+=(st.done[t.id]?'  [x] ':'  [ ] ')+t.t+'\n';});});
+    var msg=$('#t-st');
+    function ok(){msg.textContent='Resumen copiado. Pégalo en un mensaje para tu profesor.';}
+    function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){msg.textContent='No se pudo copiar automáticamente.';}document.body.removeChild(ta);}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fb);else fb();
+  };
+}
+
+if(st.team)renderMain();else renderSetup();
 })();
 </script>
 </body>
